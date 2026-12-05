@@ -5,16 +5,22 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]          # project root
+ROOT = Path(__file__).resolve().parent
+
 BACKEND = ROOT / "backend"
 DATA_DIR = BACKEND / "data"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
 FRONTEND_DIR = ROOT / "frontend"
 MEDIA_DIR = FRONTEND_DIR / "media"
+
 CACHE_DIR = BACKEND / "cache"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
-BIRDS_JSON = DATA_DIR / "birds.json"
-MEDIA_JSON = DATA_DIR / "media.json"      # written by scripts/fetch_media.py
+BIRDS_JSON = ROOT / "birds.json"
+MEDIA_JSON = DATA_DIR / "media.json"
+
+DB_PATH = Path(os.getenv("DB_PATH", str(DATA_DIR / "sanctuary.db")))
 DB_PATH = Path(os.getenv("DB_PATH", DATA_DIR / "sanctuary.db"))
 
 # Ranganathittu Bird Sanctuary, near Srirangapatna, Mandya district, Karnataka
