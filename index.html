@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ranganathittu Bird Sanctuary – AI Bird Identification</title>
+  <meta name="description" content="Identify the birds of Ranganathittu Bird Sanctuary by their calls or photos, in English, Kannada and Hindi.">
+  <meta name="theme-color" content="#1f6b4a">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand"><img src="img/logo.svg" alt="" width="36" height="36">
+      <span><b data-i18n="app_title">Ranganathittu Bird Sanctuary</b><small data-i18n="app_sub">AI Bird Identification System</small></span></a>
+    <nav>
+      <a href="#/" data-i18n="nav_home">Home</a>
+      <a href="#/explore" data-i18n="nav_explore">Explore Birds</a>
+      <a href="#/sound" data-i18n="nav_sound">Identify by Sound</a>
+      <a href="#/photo" data-i18n="nav_photo">Identify by Photo</a>
+      <a href="#/library" data-i18n="nav_library">Bird Sounds</a>
+      <a href="#/quiz" data-i18n="nav_quiz">Quiz</a>
+      <a href="#/favourites" data-i18n="nav_favs">Favourites</a>
+      <a href="#/recent" data-i18n="nav_recent">Recently Identified</a>
+      <a href="#/visit" data-i18n="nav_visit">Visitor Info</a>
+      <a href="#/about" data-i18n="nav_about">About</a>
+      <a href="#/contact" data-i18n="nav_contact">Contact</a>
+      <a href="#/qr" data-i18n="nav_qr">QR Code</a>
+    </nav>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option>
+      <option value="kn">ಕನ್ನಡ</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+    <button id="menuBtn" class="menu-btn" aria-label="Menu">☰</button>
+  </header>
+
+  <main id="view"></main>
+
+  <nav class="tabbar">
+    <a href="#/">🏠<span data-i18n="nav_home">Home</span></a>
+    <a href="#/sound">🎙️<span data-i18n="nav_sound">Sound</span></a>
+    <a href="#/photo">📷<span data-i18n="nav_photo">Photo</span></a>
+    <a href="#/explore">🪶<span data-i18n="nav_explore">Birds</span></a>
+    <a href="#/library">🔊<span data-i18n="nav_library">Sounds</span></a>
+  </nav>
+
+  <footer class="footer">
+    <p><span data-i18n="app_title">Ranganathittu Bird Sanctuary</span> · Sound AI: <a href="https://birdnet.cornell.edu/" target="_blank" rel="noopener">BirdNET</a> (Cornell Lab of Ornithology &amp; TU Chemnitz) · Photo AI: <a href="https://imageomics.github.io/bioclip/" target="_blank" rel="noopener">BioCLIP</a> (Imageomics) · Photos &amp; recordings credited on each bird.</p>
+  </footer>
+  <div id="toast" role="status"></div>
+
+  <script src="vendor/jsQR.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

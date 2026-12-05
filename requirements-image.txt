@@ -1,0 +1,5 @@
+# Photo identification (BioCLIP). Optional but recommended. The model (~600 MB) downloads on first use.
+# For a smaller CPU-only PyTorch install first run:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.1
+open_clip_torch>=2.24

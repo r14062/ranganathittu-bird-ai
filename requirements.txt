@@ -1,0 +1,19 @@
+# Core app + BirdNET sound identification (runs fully offline after install)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+qrcode[pil]>=7.4
+pillow>=10.0
+numpy>=1.24
+soundfile>=0.12
+librosa>=0.10
+birdnetlib==0.18.1
+audioread>=3.0
+matplotlib
+watchdog
+requests>=2.31
+audioop-lts; python_version >= "3.13"
+cryptography>=42      # only used to create the HTTPS certificate for phones
+# BirdNET model runtime: LiteRT on Linux/macOS, full TensorFlow on Windows
+ai-edge-litert; sys_platform != "win32"
+tensorflow>=2.15; sys_platform == "win32"

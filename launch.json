@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "Run Bird AI (localhost)", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run.py", "console": "integratedTerminal"},
+    {"name": "Run Bird AI (HTTPS for phones)", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run.py", "args": ["--https"], "console": "integratedTerminal"}
+  ]
+}

@@ -1,0 +1,753 @@
+{
+  "_note": "Seed data for the Ranganathittu Bird Sanctuary database. Add new birds by appending an object with the same fields, then restart the server. Kannada and Hindi names vary by region; have them reviewed by local naturalists before public use. Conservation status = IUCN Red List category (verify periodically at iucnredlist.org). 'birdnet_detectable' = whether the species exists in the BirdNET V2.4 sound model.",
+  "birds": [
+    {
+      "bird_id": "painted-stork",
+      "category": "storks",
+      "wiki_title": "Painted stork",
+      "scientific_name": "Mycteria leucocephala",
+      "names": {"en": "Painted Stork", "kn": "ಬಣ್ಣದ ಕೊಕ್ಕರೆ", "hi": "जांघिल"},
+      "conservation_status": "NT",
+      "birdnet_detectable": true,
+      "characteristics": {
+        "en": "Large white stork with a heavy, slightly down-curved yellow bill, a bare orange-yellow face, pink-tinged rear feathers and a black band across the chest.",
+        "kn": "ದಪ್ಪವಾದ, ಸ್ವಲ್ಪ ಬಾಗಿದ ಹಳದಿ ಕೊಕ್ಕು, ಕಿತ್ತಳೆ-ಹಳದಿ ಬರಿಯ ಮುಖ, ಹಿಂಭಾಗದಲ್ಲಿ ಗುಲಾಬಿ ಬಣ್ಣದ ಗರಿಗಳು ಮತ್ತು ಎದೆಯ ಮೇಲೆ ಕಪ್ಪು ಪಟ್ಟಿ ಇರುವ ದೊಡ್ಡ ಬಿಳಿ ಕೊಕ್ಕರೆ.",
+        "hi": "बड़ा सफ़ेद सारस, जिसकी भारी, थोड़ी नीचे मुड़ी पीली चोंच, नारंगी-पीला खुला चेहरा, पीछे गुलाबी आभा वाले पंख और छाती पर काली पट्टी होती है।"
+      },
+      "habitat": {
+        "en": "Freshwater wetlands, lakes, irrigation tanks and slow rivers; nests in colonies on trees, often on river islands.",
+        "kn": "ಸಿಹಿನೀರಿನ ಜೌಗು ಪ್ರದೇಶಗಳು, ಕೆರೆಗಳು, ನೀರಾವರಿ ಕೆರೆಗಳು ಮತ್ತು ನಿಧಾನವಾಗಿ ಹರಿಯುವ ನದಿಗಳು; ನದಿ ದ್ವೀಪಗಳ ಮರಗಳ ಮೇಲೆ ಗುಂಪಾಗಿ ಗೂಡು ಕಟ್ಟುತ್ತದೆ.",
+        "hi": "मीठे पानी की आर्द्रभूमि, झीलें, तालाब और धीमी नदियाँ; अक्सर नदी के टापुओं पर पेड़ों पर समूह में घोंसले बनाता है।"
+      },
+      "food": {
+        "en": "Mainly fish, caught by sweeping its half-open bill through shallow water; also frogs and crustaceans.",
+        "kn": "ಮುಖ್ಯವಾಗಿ ಮೀನು — ಅರ್ಧ ತೆರೆದ ಕೊಕ್ಕನ್ನು ಆಳವಿಲ್ಲದ ನೀರಿನಲ್ಲಿ ಆಡಿಸಿ ಹಿಡಿಯುತ್ತದೆ; ಕಪ್ಪೆ ಮತ್ತು ಏಡಿಗಳನ್ನೂ ತಿನ್ನುತ್ತದೆ.",
+        "hi": "मुख्यतः मछली, जिसे यह उथले पानी में आधी खुली चोंच घुमाकर पकड़ता है; मेंढक और केकड़े भी खाता है।"
+      },
+      "migration": {
+        "en": "Resident in India with local movements that follow water levels; gathers in large numbers at Ranganathittu during its winter breeding season.",
+        "kn": "ಭಾರತದಲ್ಲಿ ಸ್ಥಳೀಯ ನಿವಾಸಿ; ನೀರಿನ ಮಟ್ಟಕ್ಕೆ ತಕ್ಕಂತೆ ಸ್ಥಳೀಯವಾಗಿ ಸಂಚರಿಸುತ್ತದೆ. ಚಳಿಗಾಲದ ಸಂತಾನೋತ್ಪತ್ತಿ ಕಾಲದಲ್ಲಿ ರಂಗನತಿಟ್ಟುವಿನಲ್ಲಿ ದೊಡ್ಡ ಸಂಖ್ಯೆಯಲ್ಲಿ ಸೇರುತ್ತದೆ.",
+        "hi": "भारत में स्थानीय निवासी; पानी के स्तर के अनुसार स्थानीय आवाजाही करता है। सर्दियों के प्रजनन काल में रंगनथिट्टू में बड़ी संख्या में आता है।"
+      },
+      "distribution": {
+        "en": "Indian subcontinent and Southeast Asia.",
+        "kn": "ಭಾರತ ಉಪಖಂಡ ಮತ್ತು ಆಗ್ನೇಯ ಏಷ್ಯಾ.",
+        "hi": "भारतीय उपमहाद्वीप और दक्षिण-पूर्व एशिया।"
+      },
+      "facts": {
+        "en": "Adults are almost silent; at the nest they communicate mainly by clattering their bills and making soft moaning sounds.",
+        "kn": "ವಯಸ್ಕ ಹಕ್ಕಿಗಳು ಬಹುತೇಕ ಮೌನವಾಗಿರುತ್ತವೆ; ಗೂಡಿನಲ್ಲಿ ಮುಖ್ಯವಾಗಿ ಕೊಕ್ಕುಗಳನ್ನು ಕುಟ್ಟಿ ಶಬ್ದ ಮಾಡುವ ಮೂಲಕ ಸಂವಹನ ನಡೆಸುತ್ತವೆ.",
+        "hi": "वयस्क लगभग मौन रहते हैं; घोंसले पर ये मुख्यतः चोंच खटखटाकर और धीमी कराहने जैसी आवाज़ों से संवाद करते हैं।"
+      },
+      "vocal_description": {
+        "en": "Mostly silent. Bill-clattering and soft moans at the nest; chicks give loud begging calls.",
+        "kn": "ಹೆಚ್ಚಾಗಿ ಮೌನ. ಗೂಡಿನಲ್ಲಿ ಕೊಕ್ಕು ಕುಟ್ಟುವ ಶಬ್ದ; ಮರಿಗಳು ಜೋರಾಗಿ ಆಹಾರಕ್ಕಾಗಿ ಕೂಗುತ್ತವೆ.",
+        "hi": "अधिकतर मौन। घोंसले पर चोंच खटखटाना; चूज़े भोजन के लिए ज़ोर से पुकारते हैं।"
+      }
+    },
+    {
+      "bird_id": "asian-openbill",
+      "category": "storks",
+      "wiki_title": "Asian openbill",
+      "scientific_name": "Anastomus oscitans",
+      "names": {"en": "Asian Openbill", "kn": "ಬಾಯ್ಕಳಕ", "hi": "घोंघिल"},
+      "conservation_status": "LC",
+      "birdnet_detectable": true,
+      "characteristics": {
+        "en": "Medium-sized greyish-white stork with black wing feathers and a dull bill whose two halves leave a visible gap in the middle.",
+        "kn": "ಕಪ್ಪು ರೆಕ್ಕೆ ಗರಿಗಳಿರುವ ಮಧ್ಯಮ ಗಾತ್ರದ ಬೂದು-ಬಿಳಿ ಕೊಕ್ಕರೆ; ಕೊಕ್ಕಿನ ಎರಡು ಭಾಗಗಳ ನಡುವೆ ಸ್ಪಷ್ಟವಾದ ಖಾಲಿ ಜಾಗ ಇರುತ್ತದೆ.",
+        "hi": "काले पंखों वाला मध्यम आकार का धूसर-सफ़ेद सारस, जिसकी चोंच के दोनों भागों के बीच साफ़ खाली जगह दिखती है।"
+      },
+      "habitat": {
+        "en": "Marshes, flooded fields, paddy fields and shallow lakes.",
+        "kn": "ಜೌಗು ಪ್ರದೇಶಗಳು, ನೀರು ತುಂಬಿದ ಹೊಲಗಳು, ಭತ್ತದ ಗದ್ದೆಗಳು ಮತ್ತು ಆಳವಿಲ್ಲದ ಕೆರೆಗಳು.",
+        "hi": "दलदल, पानी भरे खेत, धान के खेत और उथली झीलें।"
+      },
+      "food": {
+        "en": "Specialist feeder on large freshwater apple snails; the bill gap helps it hold and open snail shells. Also eats mussels, frogs and crabs.",
+        "kn": "ದೊಡ್ಡ ಸಿಹಿನೀರಿನ ಬಸವನಹುಳುಗಳನ್ನು ವಿಶೇಷವಾಗಿ ತಿನ್ನುತ್ತದೆ; ಕೊಕ್ಕಿನ ಖಾಲಿ ಜಾಗ ಚಿಪ್ಪನ್ನು ಹಿಡಿದು ತೆರೆಯಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಕಪ್ಪೆ, ಏಡಿಗಳನ್ನೂ ತಿನ್ನುತ್ತದೆ.",
+        "hi": "बड़े मीठे पानी के घोंघे इसका विशेष भोजन हैं; चोंच का खुला भाग खोल पकड़ने और खोलने में मदद करता है। सीपी, मेंढक और केकड़े भी खाता है।"
+      },
+      "migration": {
+        "en": "Resident with local, rain-driven movements; breeds mainly in and after the monsoon.",
+        "kn": "ಸ್ಥಳೀಯ ನಿವಾಸಿ; ಮಳೆಗೆ ಅನುಗುಣವಾಗಿ ಸ್ಥಳೀಯ ಸಂಚಾರ. ಮುಖ್ಯವಾಗಿ ಮುಂಗಾರು ಸಮಯ ಮತ್ತು ನಂತರ ಸಂತಾನೋತ್ಪತ್ತಿ.",
+        "hi": "स्थानीय निवासी; वर्षा के अनुसार स्थानीय आवाजाही। मुख्यतः मानसून में और उसके बाद प्रजनन।"
+      },
+      "distribution": {
+        "en": "India, Sri Lanka and mainland Southeast Asia.",
+        "kn": "ಭಾರತ, ಶ್ರೀಲಂಕಾ ಮತ್ತು ಆಗ್ನೇಯ ಏಷ್ಯಾ.",
+        "hi": "भारत, श्रीलंका और दक्षिण-पूर्व एशिया।"
+      },
+      "facts": {
+        "en": "Young openbills are born without the gap; it develops as the bill grows.",
+        "kn": "ಮರಿಗಳಿಗೆ ಹುಟ್ಟಿದಾಗ ಕೊಕ್ಕಿನಲ್ಲಿ ಖಾಲಿ ಜಾಗ ಇರುವುದಿಲ್ಲ; ಕೊಕ್ಕು ಬೆಳೆದಂತೆ ಅದು ಉಂಟಾಗುತ್ತದೆ.",
+        "hi": "चूज़ों की चोंच में जन्म के समय खाली जगह नहीं होती; चोंच बढ़ने के साथ यह बनती है।"
+      },
+      "vocal_description": {
+        "en": "Largely silent; low croaks and bill-clattering at nesting colonies.",
+        "kn": "ಹೆಚ್ಚಾಗಿ ಮೌನ; ಗೂಡು ವಸಾಹತುಗಳಲ್ಲಿ ಕಡಿಮೆ ಧ್ವನಿಯ ಕೂಗು ಮತ್ತು ಕೊಕ್ಕು ಕುಟ್ಟುವಿಕೆ.",
+        "hi": "अधिकतर मौन; घोंसला बस्तियों में धीमी कर्कश आवाज़ और चोंच खटखटाना।"
+      }
+    },
+    {
+      "bird_id": "spot-billed-pelican",
+      "category": "pelicans",
+      "wiki_title": "Spot-billed pelican",
+      "scientific_name": "Pelecanus philippensis",
+      "names": {"en": "Spot-billed Pelican", "kn": "ಚುಕ್ಕೆ ಕೊಕ್ಕಿನ ಹೆಜ್ಜಾರ್ಲೆ", "hi": "चित्तीदार चोंच वाला हवासिल"},
+      "conservation_status": "NT",
+      "birdnet_detectable": false,
+      "characteristics": {
+        "en": "Large greyish-white pelican with a pinkish bill marked by rows of dark spots on the upper mandible and a purplish throat pouch.",
+        "kn": "ಮೇಲಿನ ಕೊಕ್ಕಿನ ಮೇಲೆ ಕಪ್ಪು ಚುಕ್ಕೆಗಳ ಸಾಲು ಇರುವ ಗುಲಾಬಿ ಬಣ್ಣದ ಕೊಕ್ಕು ಮತ್ತು ನೇರಳೆ ಬಣ್ಣದ ಗಂಟಲ ಚೀಲ ಹೊಂದಿರುವ ದೊಡ್ಡ ಬೂದು-ಬಿಳಿ ಹೆಜ್ಜಾರ್ಲೆ.",
+        "hi": "बड़ा धूसर-सफ़ेद हवासिल, जिसकी गुलाबी चोंच के ऊपरी भाग पर काले धब्बों की पंक्तियाँ और बैंगनी गले की थैली होती है।"
+      },
+      "habitat": {
+        "en": "Large lakes, reservoirs and rivers; nests on tall trees, often near villages or on river islands.",
+        "kn": "ದೊಡ್ಡ ಕೆರೆಗಳು, ಜಲಾಶಯಗಳು ಮತ್ತು ನದಿಗಳು; ಎತ್ತರದ ಮರಗಳಲ್ಲಿ ಗೂಡು ಕಟ್ಟುತ್ತದೆ.",
+        "hi": "बड़ी झीलें, जलाशय और नदियाँ; ऊँचे पेड़ों पर घोंसले बनाता है।"
+      },
+      "food": {
+        "en": "Fish, scooped up with its pouch; often fishes cooperatively in groups.",
+        "kn": "ಮೀನು — ಗಂಟಲ ಚೀಲದಿಂದ ಮೊಗೆದು ಹಿಡಿಯುತ್ತದೆ; ಹಲವು ಬಾರಿ ಗುಂಪಾಗಿ ಬೇಟೆಯಾಡುತ್ತದೆ.",
+        "hi": "मछली, जिसे यह गले की थैली से उठाता है; अक्सर समूह में मिलकर शिकार करता है।"
+      },
+      "migration": {
+        "en": "Resident with local movements between breeding colonies and feeding lakes.",
+        "kn": "ಸ್ಥಳೀಯ ನಿವಾಸಿ; ಗೂಡು ವಸಾಹತು ಮತ್ತು ಆಹಾರದ ಕೆರೆಗಳ ನಡುವೆ ಸ್ಥಳೀಯ ಸಂಚಾರ.",
+        "hi": "स्थानीय निवासी; प्रजनन स्थलों और भोजन वाली झीलों के बीच आवाजाही।"
+      },
+      "distribution": {
+        "en": "South India, Sri Lanka and parts of Southeast Asia (Cambodia).",
+        "kn": "ದಕ್ಷಿಣ ಭಾರತ, ಶ್ರೀಲಂಕಾ ಮತ್ತು ಆಗ್ನೇಯ ಏಷ್ಯಾದ ಕೆಲವು ಭಾಗಗಳು.",
+        "hi": "दक्षिण भारत, श्रीलंका और दक्षिण-पूर्व एशिया के कुछ भाग।"
+      },
+      "facts": {
+        "en": "Its population fell sharply in the 20th century; protected nesting sites such as Ranganathittu and Kokkare Bellur helped it recover in Karnataka.",
+        "kn": "20ನೇ ಶತಮಾನದಲ್ಲಿ ಇದರ ಸಂಖ್ಯೆ ತೀವ್ರವಾಗಿ ಕುಸಿಯಿತು; ರಂಗನತಿಟ್ಟು ಮತ್ತು ಕೊಕ್ಕರೆ ಬೆಳ್ಳೂರಿನಂತಹ ಸಂರಕ್ಷಿತ ಗೂಡು ತಾಣಗಳು ಕರ್ನಾಟಕದಲ್ಲಿ ಇದರ ಚೇತರಿಕೆಗೆ ಸಹಾಯ ಮಾಡಿವೆ.",
+        "hi": "20वीं सदी में इसकी संख्या बहुत घटी; रंगनथिट्टू और कोक्करे बेल्लूर जैसे संरक्षित स्थलों ने कर्नाटक में इसकी वापसी में मदद की।"
+      },
+      "vocal_description": {
+        "en": "Silent away from the nest; hisses, grunts and bill-snapping at colonies. Not included in the BirdNET sound model, so it cannot be identified by sound in this app.",
+        "kn": "ಗೂಡಿನಿಂದ ದೂರ ಮೌನ; ವಸಾಹತುಗಳಲ್ಲಿ ಹಿಸ್ ಶಬ್ದ ಮತ್ತು ಗುರುಗುಟ್ಟುವಿಕೆ. BirdNET ಧ್ವನಿ ಮಾದರಿಯಲ್ಲಿ ಇಲ್ಲದ ಕಾರಣ ಈ ಆಪ್‌ನಲ್ಲಿ ಧ್ವನಿಯಿಂದ ಗುರುತಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+        "hi": "घोंसले से दूर मौन; बस्तियों में फुफकार और घुरघुराहट। BirdNET ध्वनि मॉडल में शामिल नहीं है, इसलिए इस ऐप में आवाज़ से पहचाना नहीं जा सकता।"
+      }
+    },
+    {
+      "bird_id": "black-headed-ibis",
+      "category": "ibises",
+      "wiki_title": "Black-headed ibis",
+      "scientific_name": "Threskiornis melanocephalus",
+      "names": {"en": "Black-headed Ibis", "kn": "ಕರಿತಲೆ ಕೆಂಬರಲು", "hi": "सफ़ेद बाज़ा"},
+      "conservation_status": "NT",
+      "birdnet_detectable": true,
+      "characteristics": {
+        "en": "White wading bird with a bare black head and neck and a long, down-curved black bill.",
+        "kn": "ಕಪ್ಪು ಬರಿಯ ತಲೆ ಮತ್ತು ಕುತ್ತಿಗೆ, ಉದ್ದವಾದ ಕೆಳಗೆ ಬಾಗಿದ ಕಪ್ಪು ಕೊಕ್ಕು ಇರುವ ಬಿಳಿ ಜಲಪಕ್ಷಿ.",
+        "hi": "काले खुले सिर और गर्दन तथा लंबी, नीचे मुड़ी काली चोंच वाला सफ़ेद जलपक्षी।"
+      },
+      "habitat": {
+        "en": "Marshes, riverbanks, flooded fields and lake edges.",
+        "kn": "ಜೌಗು ಪ್ರದೇಶ, ನದಿ ದಂಡೆ, ನೀರು ತುಂಬಿದ ಹೊಲಗಳು ಮತ್ತು ಕೆರೆ ಅಂಚುಗಳು.",
+        "hi": "दलदल, नदी किनारे, पानी भरे खेत और झीलों के किनारे।"
+      },
+      "food": {
+        "en": "Probes mud for insects, worms, molluscs, small fish and frogs.",
+        "kn": "ಕೆಸರಿನಲ್ಲಿ ಕೊಕ್ಕು ಚುಚ್ಚಿ ಕೀಟಗಳು, ಹುಳುಗಳು, ಚಿಪ್ಪುಜೀವಿಗಳು, ಸಣ್ಣ ಮೀನು ಮತ್ತು ಕಪ್ಪೆಗಳನ್ನು ಹುಡುಕುತ್ತದೆ.",
+        "hi": "कीचड़ में चोंच डालकर कीड़े, केंचुए, घोंघे, छोटी मछलियाँ और मेंढक खोजता है।"
+      },
+      "migration": {
+        "en": "Resident with local movements; numbers rise in winter in parts of India.",
+        "kn": "ಸ್ಥಳೀಯ ನಿವಾಸಿ; ಚಳಿಗಾಲದಲ್ಲಿ ಕೆಲವು ಭಾಗಗಳಲ್ಲಿ ಸಂಖ್ಯೆ ಹೆಚ್ಚಾಗುತ್ತದೆ.",
+        "hi": "स्थानीय निवासी; सर्दियों में भारत के कुछ भागों में संख्या बढ़ती है।"
+      },
+      "distribution": {
+        "en": "Indian subcontinent to Southeast Asia and Japan.",
+        "kn": "ಭಾರತ ಉಪಖಂಡದಿಂದ ಆಗ್ನೇಯ ಏಷ್ಯಾ ಮತ್ತು ಜಪಾನ್‌ವರೆಗೆ.",
+        "hi": "भारतीय उपमहाद्वीप से दक्षिण-पूर्व एशिया और जापान तक।"
+      },
+      "facts": {
+        "en": "During breeding, bare patches of skin under the wings turn bright red.",
+        "kn": "ಸಂತಾನೋತ್ಪತ್ತಿ ಕಾಲದಲ್ಲಿ ರೆಕ್ಕೆಗಳ ಕೆಳಗಿನ ಬರಿಯ ಚರ್ಮ ಕೆಂಪು ಬಣ್ಣಕ್ಕೆ ತಿರುಗುತ್ತದೆ.",
+        "hi": "प्रजनन काल में पंखों के नीचे की खुली त्वचा चमकीली लाल हो जाती है।"
+      },
+      "vocal_description": {
+        "en": "Usually silent; grunts and low calls at the nest.",
+        "kn": "ಸಾಮಾನ್ಯವಾಗಿ ಮೌನ; ಗೂಡಿನಲ್ಲಿ ಗುರುಗುಟ್ಟುವ ಕಡಿಮೆ ಧ್ವನಿ.",
+        "hi": "आमतौर पर मौन; घोंसले पर घुरघुराहट और धीमी आवाज़ें।"
+      }
+    },
+    {
+      "bird_id": "little-cormorant",
+      "category": "cormorants",
+      "wiki_title": "Little cormorant",
+      "scientific_name": "Microcarbo niger",
+      "names": {"en": "Little Cormorant", "kn": "ಚಿಕ್ಕ ನೀರುಕಾಗೆ", "hi": "छोटा पनकौवा"},
+      "conservation_status": "LC",
+      "birdnet_detectable": true,
+      "characteristics": {
+        "en": "Small, all-black waterbird with a short hooked bill; shows a small white throat patch outside the breeding season.",
+        "kn": "ಚಿಕ್ಕದಾದ ಕೊಕ್ಕೆ ಆಕಾರದ ಕೊಕ್ಕು ಇರುವ ಸಣ್ಣ ಕಪ್ಪು ಜಲಪಕ್ಷಿ; ಸಂತಾನೋತ್ಪತ್ತಿ ಕಾಲದ ಹೊರತಾಗಿ ಗಂಟಲಿನಲ್ಲಿ ಸಣ್ಣ ಬಿಳಿ ಚುಕ್ಕೆ ಕಾಣುತ್ತದೆ.",
+        "hi": "छोटी मुड़ी चोंच वाला छोटा, पूरा काला जलपक्षी; प्रजनन काल के बाहर गले पर छोटा सफ़ेद धब्बा दिखता है।"
+      },
+      "habitat": {
+        "en": "Ponds, tanks, rivers and even small village ponds.",
+        "kn": "ಕೊಳಗಳು, ಕೆರೆಗಳು, ನದಿಗಳು ಮತ್ತು ಹಳ್ಳಿಯ ಸಣ್ಣ ಕೊಳಗಳು.",
+        "hi": "तालाब, जलाशय, नदियाँ और गाँव के छोटे तालाब भी।"
+      },
+      "food": {
+        "en": "Small fish caught by diving underwater.",
+        "kn": "ನೀರಿನೊಳಗೆ ಮುಳುಗಿ ಸಣ್ಣ ಮೀನುಗಳನ್ನು ಹಿಡಿಯುತ್ತದೆ.",
+        "hi": "पानी में गोता लगाकर छोटी मछलियाँ पकड़ता है।"
+      },
+      "migration": {
+        "en": "Resident.",
+        "kn": "ಸ್ಥಳೀಯ ನಿವಾಸಿ.",
+        "hi": "स्थानीय निवासी।"
+      },
+      "distribution": {
+        "en": "South and Southeast Asia.",
+        "kn": "ದಕ್ಷಿಣ ಮತ್ತು ಆಗ್ನೇಯ ಏಷ್ಯಾ.",
+        "hi": "दक्षिण और दक्षिण-पूर्व एशिया।"
+      },
+      "facts": {
+        "en": "Often seen perched with wings spread out to dry, because its feathers are not fully waterproof.",
+        "kn": "ಇದರ ಗರಿಗಳು ಪೂರ್ಣವಾಗಿ ಜಲನಿರೋಧಕವಲ್ಲದ ಕಾರಣ ರೆಕ್ಕೆ ಹರಡಿ ಒಣಗಿಸುತ್ತಾ ಕುಳಿತಿರುವುದು ಸಾಮಾನ್ಯ.",
+        "hi": "इसके पंख पूरी तरह जलरोधी नहीं होते, इसलिए यह अक्सर पंख फैलाकर सुखाते हुए दिखता है।"
+      },
+      "vocal_description": {
+        "en": "Grunts, croaks and low cackles, mostly at roosts and nests.",
+        "kn": "ವಿಶ್ರಾಂತಿ ತಾಣ ಮತ್ತು ಗೂಡುಗಳಲ್ಲಿ ಗುರುಗುಟ್ಟುವ, ಕರ್ಕಶ ಕೂಗು.",
+        "hi": "बसेरे और घोंसलों पर घुरघुराहट और कर्कश आवाज़ें।"
+      }
+    },
+    {
+      "bird_id": "great-egret",
+      "category": "herons",
+      "wiki_title": "Great egret",
+      "scientific_name": "Ardea alba",
+      "names": {"en": "Great Egret", "kn": "ದೊಡ್ಡ ಬೆಳ್ಳಕ್ಕಿ", "hi": "बड़ा बगुला"},
+      "conservation_status": "LC",
+      "birdnet_detectable": true,
+      "characteristics": {
+        "en": "Tall, all-white heron with a long kinked neck and black legs; the dark gape line extends behind the eye. Bill is yellow, turning dark when breeding.",
+        "kn": "ಉದ್ದವಾದ ಬಾಗಿದ ಕುತ್ತಿಗೆ ಮತ್ತು ಕಪ್ಪು ಕಾಲುಗಳಿರುವ ಎತ್ತರದ ಬಿಳಿ ಬಕ; ಬಾಯಿ ರೇಖೆ ಕಣ್ಣಿನ ಹಿಂದಕ್ಕೆ ಚಾಚಿರುತ್ತದೆ. ಕೊಕ್ಕು ಹಳದಿ, ಸಂತಾನೋತ್ಪತ್ತಿಯಲ್ಲಿ ಕಪ್ಪಾಗುತ್ತದೆ.",
+        "hi": "लंबी मुड़ी गर्दन और काले पैरों वाला ऊँचा, पूरा सफ़ेद बगुला; मुँह की रेखा आँख के पीछे तक जाती है। चोंच पीली, प्रजनन में गहरी हो जाती है।"
+      },
+      "habitat": {
+        "en": "Lakes, rivers, marshes, paddy fields and coastal wetlands.",
+        "kn": "ಕೆರೆಗಳು, ನದಿಗಳು, ಜೌಗು, ಭತ್ತದ ಗದ್ದೆಗಳು ಮತ್ತು ಕರಾವಳಿ ಜೌಗು ಪ್ರದೇಶಗಳು.",
+        "hi": "झीलें, नदियाँ, दलदल, धान के खेत और तटीय आर्द्रभूमि।"
+      },
+      "food": {
+        "en": "Fish, frogs and aquatic insects, caught by standing still and striking quickly.",
+        "kn": "ಮೀನು, ಕಪ್ಪೆ ಮತ್ತು ಜಲಕೀಟಗಳು — ಸ್ಥಿರವಾಗಿ ನಿಂತು ವೇಗವಾಗಿ ಹಿಡಿಯುತ್ತದೆ.",
+        "hi": "मछली, मेंढक और जलीय कीड़े — स्थिर खड़े होकर तेज़ी से वार करता है।"
+      },
+      "migration": {
+        "en": "Resident in India, with extra birds arriving in winter.",
+        "kn": "ಭಾರತದಲ್ಲಿ ನಿವಾಸಿ; ಚಳಿಗಾಲದಲ್ಲಿ ಹೆಚ್ಚುವರಿ ಹಕ್ಕಿಗಳು ಬರುತ್ತವೆ.",
+        "hi": "भारत में निवासी; सर्दियों में अतिरिक्त पक्षी आते हैं।"
+      },
+      "distribution": {
+        "en": "Found on every continent except Antarctica.",
+        "kn": "ಅಂಟಾರ್ಕ್ಟಿಕಾ ಹೊರತುಪಡಿಸಿ ಎಲ್ಲಾ ಖಂಡಗಳಲ್ಲಿ ಕಂಡುಬರುತ್ತದೆ.",
+        "hi": "अंटार्कटिका को छोड़कर हर महाद्वीप पर पाया जाता है।"
+      },
+      "facts": {
+        "en": "Its long breeding plumes were once so prized for hats that hunting nearly wiped it out in some regions.",
+        "kn": "ಇದರ ಉದ್ದವಾದ ಸಂತಾನೋತ್ಪತ್ತಿ ಗರಿಗಳನ್ನು ಟೋಪಿಗಳಿಗಾಗಿ ಬೇಟೆಯಾಡಿದ್ದರಿಂದ ಕೆಲವು ಪ್ರದೇಶಗಳಲ್ಲಿ ಇದು ಬಹುತೇಕ ನಾಶವಾಗಿತ್ತು.",
+        "hi": "इसके लंबे प्रजनन पंख कभी टोपियों के लिए इतने कीमती थे कि शिकार से कुछ क्षेत्रों में यह लगभग समाप्त हो गया था।"
+      },
+      "vocal_description": {
+        "en": "Low, harsh croak, especially when disturbed or at the colony.",
+        "kn": "ತೊಂದರೆಯಾದಾಗ ಅಥವಾ ವಸಾಹತುವಿನಲ್ಲಿ ಕಡಿಮೆ, ಕರ್ಕಶ ಕೂಗು.",
+        "hi": "परेशान होने पर या बस्ती में धीमी, कर्कश आवाज़।"
+      }
+    },
+    {
+      "bird_id": "intermediate-egret",
+      "category": "herons",
+      "wiki_title": "Medium egret",
+      "scientific_name": "Ardea intermedia",
+      "names": {"en": "Intermediate Egret", "kn": "ಮಧ್ಯಮ ಬೆಳ್ಳಕ್ಕಿ", "hi": "मझोला बगुला"},
+      "conservation_status": "LC",
+      "birdnet_detectable": true,
+      "characteristics": {
+        "en": "All-white egret between Little and Great Egret in size, with a shorter yellow bill; the gape line ends below the eye, not behind it.",
+        "kn": "ಚಿಕ್ಕ ಮತ್ತು ದೊಡ್ಡ ಬೆಳ್ಳಕ್ಕಿಗಳ ನಡುವಿನ ಗಾತ್ರದ ಬಿಳಿ ಬೆಳ್ಳಕ್ಕಿ; ಚಿಕ್ಕ ಹಳದಿ ಕೊಕ್ಕು; ಬಾಯಿ ರೇಖೆ ಕಣ್ಣಿನ ಕೆಳಗೆ ಕೊನೆಗೊಳ್ಳುತ್ತದೆ.",
+        "hi": "छोटे और बड़े बगुले के बीच के आकार का सफ़ेद बगुला, छोटी पीली चोंच; मुँह की रेखा आँख के नीचे ख़त्म होती है।"
+      },
+      "habitat": {
+        "en": "Marshes, flooded grassland, paddy fields and lake margins.",
+        "kn": "ಜೌಗು, ನೀರು ತುಂಬಿದ ಹುಲ್ಲುಗಾವಲು, ಭತ್ತದ ಗದ್ದೆ ಮತ್ತು ಕೆರೆ ಅಂಚುಗಳು.",
+        "hi": "दलदल, पानी भरे घास के मैदान, धान के खेत और झील के किनारे।"
+      },
+      "food": {
+        "en": "Fish, frogs, crustaceans and insects.",
+        "kn": "ಮೀನು, ಕಪ್ಪೆ, ಏಡಿ ಮತ್ತು ಕೀಟಗಳು.",
+        "hi": "मछली, मेंढक, केकड़े और कीड़े।"
+      },
+      "migration": {
+        "en": "Resident with local movements.",
+        "kn": "ಸ್ಥಳೀಯ ಸಂಚಾರದೊಂದಿಗೆ ನಿವಾಸಿ.",
+        "hi": "स्थानीय आवाजाही के साथ निवासी।"
+      },
+      "distribution": {
+        "en": "Africa, South and East Asia, and Australia.",
+        "kn": "ಆಫ್ರಿಕಾ, ದಕ್ಷಿಣ ಮತ್ತು ಪೂರ್ವ ಏಷ್ಯಾ, ಆಸ್ಟ್ರೇಲಿಯಾ.",
+        "hi": "अफ्रीका, दक्षिण और पूर्वी एशिया तथा ऑस्ट्रेलिया।"
+      },
+      "facts": {
+        "en": "The gape line is the easiest way to tell it from the larger Great Egret.",
+        "kn": "ದೊಡ್ಡ ಬೆಳ್ಳಕ್ಕಿಯಿಂದ ಇದನ್ನು ಬೇರ್ಪಡಿಸಲು ಬಾಯಿ ರೇಖೆಯೇ ಸುಲಭ ಗುರುತು.",
+        "hi": "बड़े बगुले से इसे अलग पहचानने का सबसे आसान तरीका मुँह की रेखा है।"
+      },
+      "vocal_description": {
+        "en": "Harsh croaks and buzzy calls, mainly at breeding colonies.",
+        "kn": "ಮುಖ್ಯವಾಗಿ ಗೂಡು ವಸಾಹತುಗಳಲ್ಲಿ ಕರ್ಕಶ ಕೂಗು.",
+        "hi": "मुख्यतः प्रजनन बस्तियों में कर्कश आवाज़ें।"
+      }
+    },
+    {
+      "bird_id": "indian-cormorant",
+      "category": "cormorants",
+      "wiki_title": "Indian cormorant",
+      "scientific_name": "Phalacrocorax fuscicollis",
+      "names": {"en": "Indian Cormorant", "kn": "ಭಾರತೀಯ ನೀರುಕಾಗೆ", "hi": "भारतीय पनकौवा"},
+      "conservation_status": "LC",
+      "birdnet_detectable": false,
+      "characteristics": {
+        "en": "Medium-sized dark cormorant with a slender hooked bill, bluish-green eyes and a small white tuft behind the eye when breeding.",
+        "kn": "ತೆಳುವಾದ ಕೊಕ್ಕೆ ಕೊಕ್ಕು, ನೀಲಿ-ಹಸಿರು ಕಣ್ಣುಗಳಿರುವ ಮಧ್ಯಮ ಗಾತ್ರದ ಕಪ್ಪು ನೀರುಕಾಗೆ; ಸಂತಾನೋತ್ಪತ್ತಿಯಲ್ಲಿ ಕಣ್ಣಿನ ಹಿಂದೆ ಸಣ್ಣ ಬಿಳಿ ಗರಿ.",
+        "hi": "पतली मुड़ी चोंच और नीली-हरी आँखों वाला मध्यम आकार का गहरा पनकौवा; प्रजनन में आँख के पीछे छोटा सफ़ेद गुच्छा।"
+      },
+      "habitat": {
+        "en": "Rivers, large lakes, reservoirs and estuaries.",
+        "kn": "ನದಿಗಳು, ದೊಡ್ಡ ಕೆರೆಗಳು, ಜಲಾಶಯಗಳು ಮತ್ತು ನದೀಮುಖಗಳು.",
+        "hi": "नदियाँ, बड़ी झीलें, जलाशय और मुहाने।"
+      },
+      "food": {
+        "en": "Fish, often hunted by groups diving together.",
+        "kn": "ಮೀನು — ಹಲವು ಬಾರಿ ಗುಂಪಾಗಿ ಮುಳುಗಿ ಬೇಟೆಯಾಡುತ್ತವೆ.",
+        "hi": "मछली — अक्सर समूह में गोता लगाकर शिकार।"
+      },
+      "migration": {
+        "en": "Resident with local movements.",
+        "kn": "ಸ್ಥಳೀಯ ಸಂಚಾರದೊಂದಿಗೆ ನಿವಾಸಿ.",
+        "hi": "स्थानीय आवाजाही के साथ निवासी।"
+      },
+      "distribution": {
+        "en": "Indian subcontinent and parts of Southeast Asia.",
+        "kn": "ಭಾರತ ಉಪಖಂಡ ಮತ್ತು ಆಗ್ನೇಯ ಏಷ್ಯಾದ ಕೆಲವು ಭಾಗಗಳು.",
+        "hi": "भारतीय उपमहाद्वीप और दक्षिण-पूर्व एशिया के कुछ भाग।"
+      },
+      "facts": {
+        "en": "Larger than the Little Cormorant, with a longer, thinner bill and a more angular head.",
+        "kn": "ಚಿಕ್ಕ ನೀರುಕಾಗೆಗಿಂತ ದೊಡ್ಡದು; ಉದ್ದ ಮತ್ತು ತೆಳುವಾದ ಕೊಕ್ಕು.",
+        "hi": "छोटे पनकौवे से बड़ा, लंबी और पतली चोंच वाला।"
+      },
+      "vocal_description": {
+        "en": "Croaks and grunts at colonies. Not included in the BirdNET sound model, so it cannot be identified by sound in this app.",
+        "kn": "ವಸಾಹತುಗಳಲ್ಲಿ ಕರ್ಕಶ ಕೂಗು. BirdNET ಧ್ವನಿ ಮಾದರಿಯಲ್ಲಿ ಇಲ್ಲದ ಕಾರಣ ಈ ಆಪ್‌ನಲ್ಲಿ ಧ್ವನಿಯಿಂದ ಗುರುತಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+        "hi": "बस्तियों में कर्कश आवाज़। BirdNET ध्वनि मॉडल में शामिल नहीं है, इसलिए इस ऐप में आवाज़ से पहचाना नहीं जा सकता।"
+      }
+    },
+    {
+      "bird_id": "black-crowned-night-heron",
+      "category": "herons",
+      "wiki_title": "Black-crowned night heron",
+      "scientific_name": "Nycticorax nycticorax",
+      "names": {"en": "Black-crowned Night Heron", "kn": "ಇರುಳು ಬಕ", "hi": "वाक (रात का बगुला)"},
+      "conservation_status": "LC",
+      "birdnet_detectable": true,
+      "characteristics": {
+        "en": "Stocky, short-necked heron with a black crown and back, grey wings, white underparts and red eyes. Young birds are brown with white spots.",
+        "kn": "ಕಪ್ಪು ನೆತ್ತಿ ಮತ್ತು ಬೆನ್ನು, ಬೂದು ರೆಕ್ಕೆ, ಬಿಳಿ ಕೆಳಭಾಗ, ಕೆಂಪು ಕಣ್ಣುಗಳಿರುವ ಗಿಡ್ಡ ಕುತ್ತಿಗೆಯ ಬಕ. ಮರಿಗಳು ಬಿಳಿ ಚುಕ್ಕೆಯ ಕಂದು ಬಣ್ಣದವು.",
+        "hi": "काले सिर और पीठ, धूसर पंख, सफ़ेद निचले भाग और लाल आँखों वाला गठीला, छोटी गर्दन वाला बगुला। बच्चे सफ़ेद धब्बेदार भूरे होते हैं।"
+      },
+      "habitat": {
+        "en": "Wooded riverbanks, lakes and marshes; roosts in dense trees during the day.",
+        "kn": "ಮರಗಳಿರುವ ನದಿ ದಂಡೆ, ಕೆರೆ ಮತ್ತು ಜೌಗು; ಹಗಲಿನಲ್ಲಿ ದಟ್ಟ ಮರಗಳಲ್ಲಿ ವಿಶ್ರಾಂತಿ.",
+        "hi": "पेड़ों वाले नदी किनारे, झीलें और दलदल; दिन में घने पेड़ों में आराम करता है।"
+      },
+      "food": {
+        "en": "Fish, frogs, crustaceans and insects, hunted mostly at dusk and night.",
+        "kn": "ಮೀನು, ಕಪ್ಪೆ, ಏಡಿ ಮತ್ತು ಕೀಟಗಳು — ಹೆಚ್ಚಾಗಿ ಸಂಜೆ ಮತ್ತು ರಾತ್ರಿ ಬೇಟೆ.",
+        "hi": "मछली, मेंढक, केकड़े और कीड़े — ज़्यादातर शाम और रात में शिकार।"
+      },
+      "migration": {
+        "en": "Resident in India with local movements.",
+        "kn": "ಭಾರತದಲ್ಲಿ ಸ್ಥಳೀಯ ಸಂಚಾರದೊಂದಿಗೆ ನಿವಾಸಿ.",
+        "hi": "भारत में स्थानीय आवाजाही के साथ निवासी।"
+      },
+      "distribution": {
+        "en": "Widespread across Europe, Asia, Africa and the Americas.",
+        "kn": "ಯುರೋಪ್, ಏಷ್ಯಾ, ಆಫ್ರಿಕಾ ಮತ್ತು ಅಮೆರಿಕಾದಾದ್ಯಂತ ವ್ಯಾಪಕ.",
+        "hi": "यूरोप, एशिया, अफ्रीका और अमेरिका में व्यापक।"
+      },
+      "facts": {
+        "en": "Best detected by ear: its flat 'kwok' call is often heard after dark as it flies to feeding areas.",
+        "kn": "ಕಿವಿಯಿಂದ ಗುರುತಿಸುವುದು ಸುಲಭ: ಕತ್ತಲಾದ ನಂತರ ಹಾರುವಾಗ ಇದರ 'ಕ್ವಾಕ್' ಕೂಗು ಕೇಳಿಸುತ್ತದೆ.",
+        "hi": "कान से पहचानना आसान: अँधेरे के बाद उड़ते समय इसकी 'क्वॉक' आवाज़ सुनाई देती है।"
+      },
+      "vocal_description": {
+        "en": "A flat, barking 'kwok' or 'quark', often given in flight at dusk.",
+        "kn": "ಸಂಜೆ ಹಾರುವಾಗ ಕೊಡುವ ಚಪ್ಪಟೆಯಾದ, ಬೊಗಳುವಂತಹ 'ಕ್ವಾಕ್' ಕೂಗು.",
+        "hi": "शाम को उड़ते हुए दी जाने वाली सपाट, भौंकने जैसी 'क्वॉक' आवाज़।"
+      }
+    },
+    {
+      "bird_id": "grey-heron",
+      "category": "herons",
+      "wiki_title": "Grey heron",
+      "scientific_name": "Ardea cinerea",
+      "names": {"en": "Grey Heron", "kn": "ಬೂದು ಬಕ", "hi": "अंजन (सलेटी बगुला)"},
+      "conservation_status": "LC",
+      "birdnet_detectable": true,
+      "characteristics": {
+        "en": "Very large grey heron with a white head and neck, a black stripe over the eye ending in a plume, and a strong yellowish bill.",
+        "kn": "ಬಿಳಿ ತಲೆ ಮತ್ತು ಕುತ್ತಿಗೆ, ಕಣ್ಣಿನ ಮೇಲೆ ಕಪ್ಪು ಪಟ್ಟಿ ಮತ್ತು ಹಳದಿ ಬಣ್ಣದ ಬಲವಾದ ಕೊಕ್ಕು ಇರುವ ಅತಿ ದೊಡ್ಡ ಬೂದು ಬಕ.",
+        "hi": "सफ़ेद सिर और गर्दन, आँख के ऊपर काली पट्टी और मज़बूत पीली चोंच वाला बहुत बड़ा धूसर बगुला।"
+      },
+      "habitat": {
+        "en": "Lakes, rivers, reservoirs and marshes.",
+        "kn": "ಕೆರೆಗಳು, ನದಿಗಳು, ಜಲಾಶಯಗಳು ಮತ್ತು ಜೌಗು.",
+        "hi": "झीलें, नदियाँ, जलाशय और दलदल।"
+      },
+      "food": {
+        "en": "Fish, frogs, snakes and small mammals, caught by patient waiting.",
+        "kn": "ಮೀನು, ಕಪ್ಪೆ, ಹಾವು ಮತ್ತು ಸಣ್ಣ ಸಸ್ತನಿಗಳು — ತಾಳ್ಮೆಯಿಂದ ಕಾದು ಹಿಡಿಯುತ್ತದೆ.",
+        "hi": "मछली, मेंढक, साँप और छोटे स्तनधारी — धैर्य से प्रतीक्षा करके पकड़ता है।"
+      },
+      "migration": {
+        "en": "Both resident birds and winter visitors from Central Asia occur in India.",
+        "kn": "ಭಾರತದಲ್ಲಿ ಸ್ಥಳೀಯ ಹಕ್ಕಿಗಳು ಮತ್ತು ಮಧ್ಯ ಏಷ್ಯಾದಿಂದ ಬರುವ ಚಳಿಗಾಲದ ವಲಸಿಗರು ಇಬ್ಬರೂ ಕಾಣಸಿಗುತ್ತಾರೆ.",
+        "hi": "भारत में स्थानीय पक्षी और मध्य एशिया से आने वाले शीतकालीन प्रवासी दोनों मिलते हैं।"
+      },
+      "distribution": {
+        "en": "Europe, Asia and Africa.",
+        "kn": "ಯುರೋಪ್, ಏಷ್ಯಾ ಮತ್ತು ಆಫ್ರಿಕಾ.",
+        "hi": "यूरोप, एशिया और अफ्रीका।"
+      },
+      "facts": {
+        "en": "Flies with its neck pulled back in an S-shape and slow, heavy wingbeats.",
+        "kn": "ಕುತ್ತಿಗೆಯನ್ನು S ಆಕಾರದಲ್ಲಿ ಹಿಂದಕ್ಕೆ ಮಡಚಿ, ನಿಧಾನವಾದ ರೆಕ್ಕೆ ಬಡಿತದೊಂದಿಗೆ ಹಾರುತ್ತದೆ.",
+        "hi": "गर्दन को S आकार में पीछे मोड़कर, धीमे भारी पंख फड़फड़ाते हुए उड़ता है।"
+      },
+      "vocal_description": {
+        "en": "A loud, harsh 'fraank', often given in flight.",
+        "kn": "ಹಾರುವಾಗ ಕೊಡುವ ಜೋರಾದ, ಕರ್ಕಶ 'ಫ್ರಾಂಕ್' ಕೂಗು.",
+        "hi": "उड़ते समय ज़ोरदार, कर्कश 'फ्रांक' आवाज़।"
+      }
+    },
+    {
+      "bird_id": "eurasian-spoonbill",
+      "category": "ibises",
+      "wiki_title": "Eurasian spoonbill",
+      "scientific_name": "Platalea leucorodia",
+      "names": {"en": "Eurasian Spoonbill", "kn": "ಚಮಚ ಕೊಕ್ಕು", "hi": "चमचा"},
+      "conservation_status": "LC",
+      "birdnet_detectable": true,
+      "characteristics": {
+        "en": "White wading bird with a long, flat black bill that widens into a spoon shape at the tip; adults have a yellow bill tip and a crest when breeding.",
+        "kn": "ತುದಿಯಲ್ಲಿ ಚಮಚದ ಆಕಾರಕ್ಕೆ ಅಗಲವಾಗುವ ಉದ್ದ, ಚಪ್ಪಟೆ ಕಪ್ಪು ಕೊಕ್ಕಿನ ಬಿಳಿ ಜಲಪಕ್ಷಿ; ವಯಸ್ಕರಲ್ಲಿ ಕೊಕ್ಕಿನ ತುದಿ ಹಳದಿ.",
+        "hi": "लंबी, चपटी काली चोंच वाला सफ़ेद जलपक्षी, जो सिरे पर चम्मच जैसी चौड़ी होती है; वयस्कों में चोंच का सिरा पीला।"
+      },
+      "habitat": {
+        "en": "Shallow lakes, marshes, rivers with sandbanks and estuaries.",
+        "kn": "ಆಳವಿಲ್ಲದ ಕೆರೆಗಳು, ಜೌಗು, ಮರಳು ದಿಣ್ಣೆಯ ನದಿಗಳು ಮತ್ತು ನದೀಮುಖಗಳು.",
+        "hi": "उथली झीलें, दलदल, रेतीले टापू वाली नदियाँ और मुहाने।"
+      },
+      "food": {
+        "en": "Sweeps its bill side to side through shallow water to catch aquatic insects, small fish, tadpoles and crustaceans.",
+        "kn": "ಆಳವಿಲ್ಲದ ನೀರಿನಲ್ಲಿ ಕೊಕ್ಕನ್ನು ಅಕ್ಕಪಕ್ಕ ಆಡಿಸಿ ಜಲಕೀಟ, ಸಣ್ಣ ಮೀನು, ಗೊದಮೊಟ್ಟೆ ಮತ್ತು ಏಡಿಗಳನ್ನು ಹಿಡಿಯುತ್ತದೆ.",
+        "hi": "उथले पानी में चोंच को दाएँ-बाएँ घुमाकर जलीय कीड़े, छोटी मछलियाँ, टैडपोल और केकड़े पकड़ता है।"
+      },
+      "migration": {
+        "en": "Resident in India, joined by winter migrants.",
+        "kn": "ಭಾರತದಲ್ಲಿ ನಿವಾಸಿ; ಚಳಿಗಾಲದಲ್ಲಿ ವಲಸಿಗರು ಸೇರುತ್ತಾರೆ.",
+        "hi": "भारत में निवासी; सर्दियों में प्रवासी भी आते हैं।"
+      },
+      "distribution": {
+        "en": "Europe, Asia and North Africa.",
+        "kn": "ಯುರೋಪ್, ಏಷ್ಯಾ ಮತ್ತು ಉತ್ತರ ಆಫ್ರಿಕಾ.",
+        "hi": "यूरोप, एशिया और उत्तरी अफ्रीका।"
+      },
+      "facts": {
+        "en": "It finds food mostly by touch, so it can feed in muddy water and at night.",
+        "kn": "ಇದು ಹೆಚ್ಚಾಗಿ ಸ್ಪರ್ಶದಿಂದ ಆಹಾರ ಹುಡುಕುತ್ತದೆ, ಆದ್ದರಿಂದ ಕೆಸರು ನೀರಿನಲ್ಲೂ ರಾತ್ರಿಯಲ್ಲೂ ತಿನ್ನಬಲ್ಲದು.",
+        "hi": "यह भोजन अधिकतर स्पर्श से खोजता है, इसलिए गंदे पानी में और रात में भी खा सकता है।"
+      },
+      "vocal_description": {
+        "en": "Mostly silent; low grunts and bill-clattering at the nest.",
+        "kn": "ಹೆಚ್ಚಾಗಿ ಮೌನ; ಗೂಡಿನಲ್ಲಿ ಕಡಿಮೆ ಗುರುಗುಟ್ಟುವಿಕೆ ಮತ್ತು ಕೊಕ್ಕು ಕುಟ್ಟುವಿಕೆ.",
+        "hi": "अधिकतर मौन; घोंसले पर धीमी घुरघुराहट और चोंच खटखटाना।"
+      }
+    },
+    {
+      "bird_id": "river-tern",
+      "category": "terns",
+      "wiki_title": "River tern",
+      "scientific_name": "Sterna aurantia",
+      "names": {"en": "River Tern", "kn": "ನದಿ ರೀವ", "hi": "नदी कुररी"},
+      "conservation_status": "NT",
+      "birdnet_detectable": true,
+      "characteristics": {
+        "en": "Slim grey-and-white tern with a black cap when breeding, a deep yellow pointed bill, red legs and a long forked tail.",
+        "kn": "ಸಂತಾನೋತ್ಪತ್ತಿಯಲ್ಲಿ ಕಪ್ಪು ನೆತ್ತಿ, ಗಾಢ ಹಳದಿ ಚೂಪಾದ ಕೊಕ್ಕು, ಕೆಂಪು ಕಾಲುಗಳು ಮತ್ತು ಉದ್ದವಾದ ಕವಲು ಬಾಲವಿರುವ ತೆಳುವಾದ ಬೂದು-ಬಿಳಿ ರೀವ.",
+        "hi": "प्रजनन में काली टोपी, गहरी पीली नुकीली चोंच, लाल पैर और लंबी दोफाड़ पूँछ वाली पतली धूसर-सफ़ेद कुररी।"
+      },
+      "habitat": {
+        "en": "Large rivers, reservoirs and lakes; nests on open sandbars and rocky islets.",
+        "kn": "ದೊಡ್ಡ ನದಿಗಳು, ಜಲಾಶಯಗಳು ಮತ್ತು ಕೆರೆಗಳು; ತೆರೆದ ಮರಳು ದಿಣ್ಣೆ ಮತ್ತು ಕಲ್ಲಿನ ದ್ವೀಪಗಳಲ್ಲಿ ಗೂಡು.",
+        "hi": "बड़ी नदियाँ, जलाशय और झीलें; खुले रेतीले टापुओं और चट्टानी द्वीपों पर घोंसला।"
+      },
+      "food": {
+        "en": "Small fish caught by plunge-diving from the air; also aquatic insects and crustaceans.",
+        "kn": "ಗಾಳಿಯಿಂದ ನೀರಿಗೆ ಧುಮುಕಿ ಸಣ್ಣ ಮೀನುಗಳನ್ನು ಹಿಡಿಯುತ್ತದೆ; ಜಲಕೀಟ ಮತ್ತು ಏಡಿಗಳೂ ಆಹಾರ.",
+        "hi": "हवा से पानी में गोता लगाकर छोटी मछलियाँ पकड़ती है; जलीय कीड़े और केकड़े भी।"
+      },
+      "migration": {
+        "en": "Resident; moves locally with river levels.",
+        "kn": "ನಿವಾಸಿ; ನದಿ ಮಟ್ಟಕ್ಕೆ ತಕ್ಕಂತೆ ಸ್ಥಳೀಯ ಸಂಚಾರ.",
+        "hi": "निवासी; नदी के स्तर के अनुसार स्थानीय आवाजाही।"
+      },
+      "distribution": {
+        "en": "Indian subcontinent to Myanmar.",
+        "kn": "ಭಾರತ ಉಪಖಂಡದಿಂದ ಮ್ಯಾನ್ಮಾರ್‌ವರೆಗೆ.",
+        "hi": "भारतीय उपमहाद्वीप से म्यांमार तक।"
+      },
+      "facts": {
+        "en": "Sandbar nests are easily lost to sand mining, dam releases and disturbance, which is why the species is declining.",
+        "kn": "ಮರಳು ಗಣಿಗಾರಿಕೆ, ಅಣೆಕಟ್ಟು ನೀರು ಬಿಡುಗಡೆ ಮತ್ತು ತೊಂದರೆಯಿಂದ ಮರಳು ದಿಣ್ಣೆಯ ಗೂಡುಗಳು ನಾಶವಾಗುತ್ತವೆ; ಆದ್ದರಿಂದ ಇದರ ಸಂಖ್ಯೆ ಕಡಿಮೆಯಾಗುತ್ತಿದೆ.",
+        "hi": "रेत खनन, बाँध से पानी छोड़ने और व्यवधान से रेतीले टापू के घोंसले नष्ट हो जाते हैं, इसीलिए इसकी संख्या घट रही है।"
+      },
+      "vocal_description": {
+        "en": "High-pitched, grating 'kyerr' and 'kiak' calls, often in flight over water.",
+        "kn": "ನೀರಿನ ಮೇಲೆ ಹಾರುವಾಗ ಎತ್ತರದ ಸ್ವರದ, ಕರ್ಕಶ 'ಕ್ಯೇರ್' ಕೂಗು.",
+        "hi": "पानी के ऊपर उड़ते समय ऊँची, तीखी 'क्यैर' आवाज़।"
+      }
+    },
+    {
+      "bird_id": "oriental-darter",
+      "category": "cormorants",
+      "wiki_title": "Oriental darter",
+      "scientific_name": "Anhinga melanogaster",
+      "names": {"en": "Oriental Darter", "kn": "ಹಾವಕ್ಕಿ", "hi": "बानवर (सर्पपक्षी)"},
+      "conservation_status": "NT",
+      "birdnet_detectable": true,
+      "characteristics": {
+        "en": "Long, thin, snake-like neck and dagger-shaped bill; dark body with silvery streaks on the back and wings.",
+        "kn": "ಉದ್ದವಾದ, ತೆಳುವಾದ ಹಾವಿನಂತಹ ಕುತ್ತಿಗೆ ಮತ್ತು ಕಠಾರಿ ಆಕಾರದ ಕೊಕ್ಕು; ಬೆನ್ನು ಮತ್ತು ರೆಕ್ಕೆಗಳ ಮೇಲೆ ಬೆಳ್ಳಿ ಗೆರೆಗಳಿರುವ ಕಪ್ಪು ದೇಹ.",
+        "hi": "लंबी, पतली साँप जैसी गर्दन और खंजर जैसी चोंच; पीठ और पंखों पर चाँदी जैसी धारियों वाला गहरा शरीर।"
+      },
+      "habitat": {
+        "en": "Lakes, rivers and swamps with trees along the edges.",
+        "kn": "ಅಂಚಿನಲ್ಲಿ ಮರಗಳಿರುವ ಕೆರೆಗಳು, ನದಿಗಳು ಮತ್ತು ಜೌಗು.",
+        "hi": "किनारों पर पेड़ों वाली झीलें, नदियाँ और दलदल।"
+      },
+      "food": {
+        "en": "Fish, speared underwater with its sharp bill.",
+        "kn": "ಮೀನು — ಚೂಪಾದ ಕೊಕ್ಕಿನಿಂದ ನೀರಿನೊಳಗೆ ಚುಚ್ಚಿ ಹಿಡಿಯುತ್ತದೆ.",
+        "hi": "मछली — पानी के नीचे नुकीली चोंच से भेदकर पकड़ता है।"
+      },
+      "migration": {
+        "en": "Resident.",
+        "kn": "ಸ್ಥಳೀಯ ನಿವಾಸಿ.",
+        "hi": "स्थानीय निवासी।"
+      },
+      "distribution": {
+        "en": "South and Southeast Asia.",
+        "kn": "ದಕ್ಷಿಣ ಮತ್ತು ಆಗ್ನೇಯ ಏಷ್ಯಾ.",
+        "hi": "दक्षिण और दक्षिण-पूर्व एशिया।"
+      },
+      "facts": {
+        "en": "It often swims with only its head and neck above water, which looks like a snake moving through the water.",
+        "kn": "ಹೆಚ್ಚಾಗಿ ತಲೆ ಮತ್ತು ಕುತ್ತಿಗೆ ಮಾತ್ರ ನೀರಿನ ಮೇಲಿಟ್ಟು ಈಜುತ್ತದೆ — ನೀರಿನಲ್ಲಿ ಹಾವು ಸಾಗುವಂತೆ ಕಾಣುತ್ತದೆ.",
+        "hi": "अक्सर केवल सिर और गर्दन पानी के ऊपर रखकर तैरता है, जो पानी में चलते साँप जैसा दिखता है।"
+      },
+      "vocal_description": {
+        "en": "Mostly silent; clicking and croaking sounds at the nest.",
+        "kn": "ಹೆಚ್ಚಾಗಿ ಮೌನ; ಗೂಡಿನಲ್ಲಿ ಕ್ಲಿಕ್ ಮತ್ತು ಕರ್ಕಶ ಶಬ್ದಗಳು.",
+        "hi": "अधिकतर मौन; घोंसले पर क्लिक और कर्कश आवाज़ें।"
+      }
+    },
+    {
+      "bird_id": "purple-heron",
+      "category": "herons",
+      "wiki_title": "Purple heron",
+      "scientific_name": "Ardea purpurea",
+      "names": {"en": "Purple Heron", "kn": "ನೇರಳೆ ಬಕ", "hi": "नारी (बैंगनी बगुला)"},
+      "conservation_status": "LC",
+      "birdnet_detectable": true,
+      "characteristics": {
+        "en": "Slender heron with a rufous-chestnut neck marked by black stripes, dark grey back and a thin yellowish bill.",
+        "kn": "ಕಪ್ಪು ಪಟ್ಟೆಗಳಿರುವ ಕೆಂಗಂದು ಕುತ್ತಿಗೆ, ಗಾಢ ಬೂದು ಬೆನ್ನು ಮತ್ತು ತೆಳುವಾದ ಹಳದಿ ಕೊಕ್ಕಿನ ತೆಳ್ಳನೆಯ ಬಕ.",
+        "hi": "काली धारियों वाली लाल-भूरी गर्दन, गहरी धूसर पीठ और पतली पीली चोंच वाला पतला बगुला।"
+      },
+      "habitat": {
+        "en": "Dense reed beds, marshes and vegetated lake edges.",
+        "kn": "ದಟ್ಟ ಜೊಂಡು, ಜೌಗು ಮತ್ತು ಸಸ್ಯಗಳಿರುವ ಕೆರೆ ಅಂಚುಗಳು.",
+        "hi": "घने सरकंडे, दलदल और वनस्पति वाले झील के किनारे।"
+      },
+      "food": {
+        "en": "Fish, frogs, insects and small reptiles.",
+        "kn": "ಮೀನು, ಕಪ್ಪೆ, ಕೀಟ ಮತ್ತು ಸಣ್ಣ ಸರೀಸೃಪಗಳು.",
+        "hi": "मछली, मेंढक, कीड़े और छोटे सरीसृप।"
+      },
+      "migration": {
+        "en": "Resident in India with some winter visitors.",
+        "kn": "ಭಾರತದಲ್ಲಿ ನಿವಾಸಿ; ಕೆಲವು ಚಳಿಗಾಲದ ವಲಸಿಗರು.",
+        "hi": "भारत में निवासी; कुछ शीतकालीन प्रवासी भी।"
+      },
+      "distribution": {
+        "en": "Africa, Europe and southern Asia.",
+        "kn": "ಆಫ್ರಿಕಾ, ಯುರೋಪ್ ಮತ್ತು ದಕ್ಷಿಣ ಏಷ್ಯಾ.",
+        "hi": "अफ्रीका, यूरोप और दक्षिणी एशिया।"
+      },
+      "facts": {
+        "en": "Shy and secretive; it often stands motionless among reeds where its striped neck acts as camouflage.",
+        "kn": "ನಾಚಿಕೆ ಸ್ವಭಾವದ್ದು; ಜೊಂಡಿನ ನಡುವೆ ಚಲಿಸದೆ ನಿಲ್ಲುತ್ತದೆ, ಪಟ್ಟೆ ಕುತ್ತಿಗೆ ಮರೆಮಾಚುವಿಕೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
+        "hi": "शर्मीला; अक्सर सरकंडों में स्थिर खड़ा रहता है, जहाँ धारीदार गर्दन छलावरण का काम करती है।"
+      },
+      "vocal_description": {
+        "en": "A harsh croak similar to the Grey Heron's, but thinner and higher.",
+        "kn": "ಬೂದು ಬಕದಂತಹ ಕರ್ಕಶ ಕೂಗು, ಆದರೆ ತೆಳು ಮತ್ತು ಎತ್ತರದ ಸ್ವರ.",
+        "hi": "अंजन जैसी कर्कश आवाज़, पर पतली और ऊँची।"
+      }
+    },
+    {
+      "bird_id": "white-throated-kingfisher",
+      "category": "kingfishers",
+      "wiki_title": "White-throated kingfisher",
+      "scientific_name": "Halcyon smyrnensis",
+      "names": {"en": "White-throated Kingfisher", "kn": "ಬಿಳಿಗಂಟಲ ಮಿಂಚುಳ್ಳಿ", "hi": "किलकिला"},
+      "conservation_status": "LC",
+      "birdnet_detectable": true,
+      "characteristics": {
+        "en": "Bright turquoise-blue back and wings, chocolate-brown head and belly, a white throat and chest, and a large red bill.",
+        "kn": "ಹೊಳೆಯುವ ನೀಲಿ ಬೆನ್ನು ಮತ್ತು ರೆಕ್ಕೆ, ಚಾಕೊಲೇಟ್ ಕಂದು ತಲೆ, ಬಿಳಿ ಗಂಟಲು ಮತ್ತು ಎದೆ, ದೊಡ್ಡ ಕೆಂಪು ಕೊಕ್ಕು.",
+        "hi": "चमकीली फ़िरोज़ी-नीली पीठ और पंख, चॉकलेटी भूरा सिर, सफ़ेद गला व छाती और बड़ी लाल चोंच।"
+      },
+      "habitat": {
+        "en": "Open country near water, farmland, gardens and forest edges — not always near water.",
+        "kn": "ನೀರಿನ ಬಳಿಯ ತೆರೆದ ಪ್ರದೇಶ, ಹೊಲ, ತೋಟ ಮತ್ತು ಕಾಡಿನ ಅಂಚುಗಳು.",
+        "hi": "पानी के पास खुले क्षेत्र, खेत, बगीचे और जंगल के किनारे।"
+      },
+      "food": {
+        "en": "Insects, lizards, frogs, small snakes, crabs and fish.",
+        "kn": "ಕೀಟ, ಹಲ್ಲಿ, ಕಪ್ಪೆ, ಸಣ್ಣ ಹಾವು, ಏಡಿ ಮತ್ತು ಮೀನು.",
+        "hi": "कीड़े, छिपकली, मेंढक, छोटे साँप, केकड़े और मछली।"
+      },
+      "migration": {
+        "en": "Resident.",
+        "kn": "ಸ್ಥಳೀಯ ನಿವಾಸಿ.",
+        "hi": "स्थानीय निवासी।"
+      },
+      "distribution": {
+        "en": "From Turkey across South Asia to the Philippines.",
+        "kn": "ಟರ್ಕಿಯಿಂದ ದಕ್ಷಿಣ ಏಷ್ಯಾ ಮೂಲಕ ಫಿಲಿಪ್ಪೀನ್ಸ್‌ವರೆಗೆ.",
+        "hi": "तुर्की से दक्षिण एशिया होते हुए फ़िलीपींस तक।"
+      },
+      "facts": {
+        "en": "Its loud, laughing rattle is one of the most common sounds around the sanctuary.",
+        "kn": "ಇದರ ಜೋರಾದ, ನಗುವಂತಹ ಕೂಗು ಪಕ್ಷಿಧಾಮದ ಸುತ್ತ ಸಾಮಾನ್ಯವಾಗಿ ಕೇಳುವ ಶಬ್ದಗಳಲ್ಲಿ ಒಂದು.",
+        "hi": "इसकी तेज़, हँसी जैसी खड़खड़ाहट अभयारण्य के आसपास सबसे आम आवाज़ों में से एक है।"
+      },
+      "vocal_description": {
+        "en": "A loud, descending, laughing rattle ('ki-ki-ki-ki') and a ringing whistle from a perch.",
+        "kn": "ಜೋರಾದ, ಇಳಿಯುವ ನಗುವಿನಂತಹ 'ಕಿ-ಕಿ-ಕಿ-ಕಿ' ಕೂಗು.",
+        "hi": "ज़ोरदार, उतरती हँसी जैसी 'कि-कि-कि-कि' आवाज़।"
+      }
+    },
+    {
+      "bird_id": "red-wattled-lapwing",
+      "category": "waders",
+      "wiki_title": "Red-wattled lapwing",
+      "scientific_name": "Vanellus indicus",
+      "names": {"en": "Red-wattled Lapwing", "kn": "ಟಿಟ್ಟಿಭ", "hi": "टिटहरी"},
+      "conservation_status": "LC",
+      "birdnet_detectable": true,
+      "characteristics": {
+        "en": "Medium-sized plover with a black cap and breast, white cheeks and belly, bronze-brown wings and a red fleshy wattle in front of each eye.",
+        "kn": "ಕಪ್ಪು ನೆತ್ತಿ ಮತ್ತು ಎದೆ, ಬಿಳಿ ಕೆನ್ನೆ, ಕಂದು ರೆಕ್ಕೆ ಮತ್ತು ಕಣ್ಣಿನ ಮುಂದೆ ಕೆಂಪು ಚರ್ಮದ ತುಂಡು ಇರುವ ಮಧ್ಯಮ ಗಾತ್ರದ ಹಕ್ಕಿ.",
+        "hi": "काली टोपी और छाती, सफ़ेद गाल, भूरे पंख और आँख के आगे लाल मांसल लटकन वाला मध्यम आकार का पक्षी।"
+      },
+      "habitat": {
+        "en": "Open ground near water, fields, riverbanks and even city lawns.",
+        "kn": "ನೀರಿನ ಬಳಿಯ ತೆರೆದ ನೆಲ, ಹೊಲಗಳು, ನದಿ ದಂಡೆ ಮತ್ತು ನಗರದ ಹುಲ್ಲುಹಾಸುಗಳು.",
+        "hi": "पानी के पास खुली ज़मीन, खेत, नदी किनारे और शहरी लॉन भी।"
+      },
+      "food": {
+        "en": "Insects, snails and other small invertebrates picked from the ground.",
+        "kn": "ನೆಲದಿಂದ ಹೆಕ್ಕಿದ ಕೀಟ, ಬಸವನಹುಳು ಮತ್ತು ಸಣ್ಣ ಅಕಶೇರುಕಗಳು.",
+        "hi": "ज़मीन से चुने गए कीड़े, घोंघे और अन्य छोटे अकशेरुकी।"
+      },
+      "migration": {
+        "en": "Resident.",
+        "kn": "ಸ್ಥಳೀಯ ನಿವಾಸಿ.",
+        "hi": "स्थानीय निवासी।"
+      },
+      "distribution": {
+        "en": "Western Asia across the Indian subcontinent to Southeast Asia.",
+        "kn": "ಪಶ್ಚಿಮ ಏಷ್ಯಾದಿಂದ ಭಾರತ ಉಪಖಂಡದ ಮೂಲಕ ಆಗ್ನೇಯ ಏಷ್ಯಾವರೆಗೆ.",
+        "hi": "पश्चिमी एशिया से भारतीय उपमहाद्वीप होते हुए दक्षिण-पूर्व एशिया तक।"
+      },
+      "facts": {
+        "en": "Its alarm call is often rendered in English as 'did-he-do-it', and it calls loudly at any intruder — day or night.",
+        "kn": "ಇದರ ಎಚ್ಚರಿಕೆ ಕೂಗನ್ನು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ 'did-he-do-it' ಎಂದು ವರ್ಣಿಸುತ್ತಾರೆ; ಹಗಲು-ರಾತ್ರಿ ಯಾರೇ ಬಂದರೂ ಜೋರಾಗಿ ಕೂಗುತ್ತದೆ.",
+        "hi": "इसकी चेतावनी आवाज़ को अंग्रेज़ी में 'did-he-do-it' कहा जाता है; दिन हो या रात, किसी के आने पर यह ज़ोर से पुकारती है।"
+      },
+      "vocal_description": {
+        "en": "Loud, insistent 'did-he-do-it, pity-to-do-it' alarm calls, often at night.",
+        "kn": "ಹೆಚ್ಚಾಗಿ ರಾತ್ರಿ ಕೇಳುವ ಜೋರಾದ, ಪುನರಾವರ್ತಿತ ಎಚ್ಚರಿಕೆ ಕೂಗು.",
+        "hi": "अक्सर रात में सुनाई देने वाली ज़ोरदार, बार-बार चेतावनी आवाज़।"
+      }
+    },
+    {
+      "bird_id": "asian-koel",
+      "category": "cuckoos",
+      "wiki_title": "Asian koel",
+      "scientific_name": "Eudynamys scolopaceus",
+      "names": {"en": "Asian Koel", "kn": "ಕೋಗಿಲೆ", "hi": "कोयल"},
+      "conservation_status": "LC",
+      "birdnet_detectable": true,
+      "characteristics": {
+        "en": "Long-tailed cuckoo. Males are glossy black with red eyes and a pale green bill; females are brown with white spots and bars.",
+        "kn": "ಉದ್ದ ಬಾಲದ ಕೋಗಿಲೆ. ಗಂಡು ಹೊಳೆಯುವ ಕಪ್ಪು, ಕೆಂಪು ಕಣ್ಣು; ಹೆಣ್ಣು ಬಿಳಿ ಚುಕ್ಕೆಗಳಿರುವ ಕಂದು ಬಣ್ಣ.",
+        "hi": "लंबी पूँछ वाली कोयल। नर चमकीला काला, लाल आँखें; मादा सफ़ेद धब्बों वाली भूरी।"
+      },
+      "habitat": {
+        "en": "Woodland, gardens, groves and leafy towns.",
+        "kn": "ಕಾಡು, ತೋಟ, ತೋಪುಗಳು ಮತ್ತು ಮರಗಳಿರುವ ಊರುಗಳು.",
+        "hi": "वन, बगीचे, उपवन और पेड़ों वाले कस्बे।"
+      },
+      "food": {
+        "en": "Mostly fruits and berries (such as figs); also insects.",
+        "kn": "ಹೆಚ್ಚಾಗಿ ಹಣ್ಣುಗಳು (ಅಂಜೂರದಂತಹವು); ಕೀಟಗಳನ್ನೂ ತಿನ್ನುತ್ತದೆ.",
+        "hi": "अधिकतर फल (जैसे अंजीर/बरगद के फल); कीड़े भी।"
+      },
+      "migration": {
+        "en": "Resident, but much more vocal (and noticed) in the pre-monsoon breeding season.",
+        "kn": "ನಿವಾಸಿ; ಮುಂಗಾರು ಪೂರ್ವದ ಸಂತಾನೋತ್ಪತ್ತಿ ಕಾಲದಲ್ಲಿ ಹೆಚ್ಚು ಕೂಗುತ್ತದೆ.",
+        "hi": "निवासी, पर मानसून-पूर्व प्रजनन काल में बहुत ज़्यादा बोलती है।"
+      },
+      "distribution": {
+        "en": "South Asia, southern China and Southeast Asia.",
+        "kn": "ದಕ್ಷಿಣ ಏಷ್ಯಾ, ದಕ್ಷಿಣ ಚೀನಾ ಮತ್ತು ಆಗ್ನೇಯ ಏಷ್ಯಾ.",
+        "hi": "दक्षिण एशिया, दक्षिणी चीन और दक्षिण-पूर्व एशिया।"
+      },
+      "facts": {
+        "en": "It is a brood parasite: females lay eggs in crows' nests and the crows raise the young.",
+        "kn": "ಇದು ಪರಾವಲಂಬಿ — ಹೆಣ್ಣು ಕಾಗೆಗಳ ಗೂಡಿನಲ್ಲಿ ಮೊಟ್ಟೆ ಇಡುತ್ತದೆ, ಕಾಗೆಗಳೇ ಮರಿಗಳನ್ನು ಸಾಕುತ್ತವೆ.",
+        "hi": "यह परजीवी प्रजनक है: मादा कौओं के घोंसले में अंडे देती है और कौए बच्चे पालते हैं।"
+      },
+      "vocal_description": {
+        "en": "Male gives a loud, rising 'ku-oo, ku-oo' repeated faster and higher; female gives a shrill 'kik-kik-kik'.",
+        "kn": "ಗಂಡು ಜೋರಾದ, ಏರುವ 'ಕು-ಊ, ಕು-ಊ' ಕೂಗು ನೀಡುತ್ತದೆ; ಹೆಣ್ಣು ತೀಕ್ಷ್ಣವಾದ 'ಕಿಕ್-ಕಿಕ್-ಕಿಕ್'.",
+        "hi": "नर ज़ोरदार, चढ़ती 'कु-ऊ, कु-ऊ' आवाज़ देता है; मादा तीखी 'किक-किक-किक'।"
+      }
+    }
+  ]
+}
