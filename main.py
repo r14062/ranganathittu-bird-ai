@@ -9,10 +9,10 @@ from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import ai_image
+ import ai_image
 import ai_sound
 import db
-from .config import FRONTEND_DIR, LIKELY, MAX_UPLOAD_MB, POSSIBLE
+from config import FRONTEND_DIR, LIKELY, MAX_UPLOAD_MB, POSSIBLE
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("app")
