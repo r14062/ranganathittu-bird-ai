@@ -5,6 +5,11 @@ are stored as JSON strings: {"en": "...", "kn": "...", "hi": "..."}.
 """
 import json
 import sqlite3
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
+BIRDS_JSON = BASE_DIR / "backend" / "data" / "birds.json"
 import time
 from contextlib import contextmanager
 
