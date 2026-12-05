@@ -8,7 +8,7 @@ import sqlite3
 import time
 from contextlib import contextmanager
 
-from .config import BIRDS_JSON, DB_PATH, MEDIA_JSON
+from config import BIRDS_JSON, DB_PATH, MEDIA_JSON
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS birds (
