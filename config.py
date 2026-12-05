@@ -1,5 +1,8 @@
 """Central settings. Override any value with an environment variable of the same name."""
 import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]          # project root
