@@ -159,4 +159,16 @@ async def http_error(_, exc: HTTPException):
 
 
 # Web app last, so /api routes win
-app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+FRONTEND_DIR = BASE_DIR / "frontend"
+
+if FRONTEND_DIR.exists():
+    app.mount(
+        "/",
+        StaticFiles(directory=str(FRONTEND_DIR), html=True),
+        name="frontend"
+    )
+else:
+    print(f"WARNING: Frontend folder not found: {FRONTEND_DIR}")
