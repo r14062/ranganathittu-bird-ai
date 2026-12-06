@@ -22,11 +22,17 @@ from urllib.parse import quote
 
 import requests
 
-ROOT = Path(__file__).resolve().parents[1]
-BIRDS = json.loads((ROOT / "backend/data/birds.json").read_text(encoding="utf-8"))["birds"]
-MEDIA_JSON = ROOT / "backend/data/media.json"
-IMG_DIR = ROOT / "frontend/media/images"
-AUD_DIR = ROOT / "frontend/media/audio"
+ROOT = Path(__file__).resolve().parent
+
+BIRDS = json.loads(
+    (ROOT / "birds.json").read_text(encoding="utf-8")
+)["birds"]
+
+MEDIA_JSON = ROOT / "backend" / "data" / "media.json"
+
+IMG_DIR = ROOT / "frontend" / "media" / "images"
+
+AUD_DIR = ROOT / "frontend" / "media" / "audio"
 UA = {"User-Agent": "RanganathittuBirdAI/1.0 (educational, local app; contact: set-your-email@example.com)"}
 WIKI = "https://en.wikipedia.org/w/api.php"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
