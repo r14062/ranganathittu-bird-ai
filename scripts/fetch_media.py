@@ -22,16 +22,18 @@ from urllib.parse import quote
 
 import requests
 
-ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 BIRDS = json.loads(
-    (ROOT / "backend" / "data" / "birds.json").read_text(encoding="utf-8")
+    (PROJECT_ROOT / "backend" / "data" / "birds.json")
+    .read_text(encoding="utf-8")
 )["birds"]
 
-MEDIA_JSON = ROOT / "backend" / "data" / "media.json"
+MEDIA_JSON = PROJECT_ROOT / "backend" / "data" / "media.json"
 
-IMG_DIR = ROOT / "frontend" / "media" / "images"
-AUD_DIR = ROOT / "frontend" / "media" / "audio"
+IMG_DIR = PROJECT_ROOT / "frontend" / "media" / "images"
+
+AUD_DIR = PROJECT_ROOT / "frontend" / "media" / "audio"
 UA = {"User-Agent": "RanganathittuBirdAI/1.0 (educational, local app; contact: set-your-email@example.com)"}
 WIKI = "https://en.wikipedia.org/w/api.php"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
@@ -187,7 +189,7 @@ def main():
                 print("  audio failed:", e)
         MEDIA_JSON.write_text(json.dumps(media, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    print(f"\nDone. Attribution saved to {MEDIA_JSON.relative_to(ROOT)}. Restart the app to load the media.")
+    print(f"\nDone. Attribution saved to {MEDIA_JSON.relative_to(PROJECT_ROOT)}. Restart the app to load the media.")
 
 
 if __name__ == "__main__":
