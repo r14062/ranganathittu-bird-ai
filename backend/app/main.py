@@ -91,7 +91,6 @@ def bird(bird_id: str):
 @app.get("/api/site")
 def site():
     import json
-    from config import MEDIA_JSON
     media = json.loads(MEDIA_JSON.read_text(encoding="utf-8")) if MEDIA_JSON.exists() else {}
     return {"hero": (media.get("_hero") or {}).get("image")}
 
