@@ -140,18 +140,15 @@ def server_info(request: Request):
             "current": str(request.base_url)}
 
 
-# ---------- contact ----------
-class Message(BaseModel):
-    name: str = Field("", max_length=100)
-    email: str = Field("", max_length=200)
-    message: str = Field(..., min_length=2, max_length=4000)
-
-
-@app.post("/api/contact")
-def contact(m: Message):
-    db.save_message(m.name, m.email, m.message)
-    return {"ok": True}
-
+# Web app last, so /api routes win
+if FRONTEND_DIR.is_dir():
+    app.mount(
+        "/",
+        StaticFiles(directory=str(FRONTEND_DIR), html=True),
+        name="frontend"
+    )
+else:
+    log.error("Frontend folder not found: %s", FRONTEND_DIR)
 
 @app.exception_handler(HTTPException)
 async def http_error(_, exc: HTTPException):
