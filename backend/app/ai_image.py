@@ -14,7 +14,7 @@ import json
 import logging
 import threading
 
-from config import CACHE_DIR, IMAGE_MODEL
+from .config import CACHE_DIR, IMAGE_MODEL
 
 log = logging.getLogger("ai_image")
 
