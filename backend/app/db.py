@@ -13,7 +13,7 @@ BIRDS_JSON = BASE_DIR / "backend" / "data" / "birds.json"
 import time
 from contextlib import contextmanager
 
-from config import BIRDS_JSON, DB_PATH, MEDIA_JSON
+from .config import BIRDS_JSON, DB_PATH, MEDIA_JSON
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS birds (
