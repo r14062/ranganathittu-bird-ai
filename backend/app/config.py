@@ -5,7 +5,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 
 BACKEND = ROOT / "backend"
 DATA_DIR = BACKEND / "data"
@@ -17,7 +17,7 @@ MEDIA_DIR = FRONTEND_DIR / "media"
 CACHE_DIR = BACKEND / "cache"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
-BIRDS_JSON = ROOT / "birds.json"
+BIRDS_JSON = DATA_DIR / "birds.json"
 MEDIA_JSON = DATA_DIR / "media.json"
 
 DB_PATH = Path(os.getenv("DB_PATH", str(DATA_DIR / "sanctuary.db")))
