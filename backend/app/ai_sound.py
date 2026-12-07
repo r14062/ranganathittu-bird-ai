@@ -11,7 +11,7 @@ from datetime import date
 
 import numpy as np
 
-from config import (BIRDNET_LOCATION_THRESHOLD, BIRDNET_MIN_CONF, SANCTUARY_LAT, SANCTUARY_LON)
+from .config import (BIRDNET_LOCATION_THRESHOLD, BIRDNET_MIN_CONF, SANCTUARY_LAT, SANCTUARY_LON)
 
 log = logging.getLogger("ai_sound")
 
