@@ -34,7 +34,9 @@ MEDIA_JSON = PROJECT_ROOT / "backend" / "data" / "media.json"
 IMG_DIR = PROJECT_ROOT / "frontend" / "media" / "images"
 
 AUD_DIR = PROJECT_ROOT / "frontend" / "media" / "audio"
-UA = {"User-Agent": "RanganathittuBirdAI/1.0 (educational, local app; contact: set-your-email@example.com)"}
+UA = {
+    "User-Agent": "RanganathittuBirdAI/1.0 (educational bird identification project; https://github.com/r14062/ranganathittu-bird-ai)"
+}
 WIKI = "https://en.wikipedia.org/w/api.php"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 
