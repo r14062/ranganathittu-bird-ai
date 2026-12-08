@@ -10,9 +10,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import ai_image
-from app import ai_sound
-from app import db
-from app.config import (
+from . import ai_sound
+from . import db
+from .config import (
     FRONTEND_DIR,
     LIKELY,
     MAX_UPLOAD_MB,
