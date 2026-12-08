@@ -61,10 +61,15 @@ def strip(text):
 
 
 def download(url, dest: Path):
-    r = s.get(url, timeout=120)
+    headers = {
+        "Referer": "https://commons.wikimedia.org/"
+    }
+
+    r = s.get(url, headers=headers, timeout=120)
     r.raise_for_status()
+
     dest.write_bytes(r.content)
-    time.sleep(0.5)  # be polite to Wikimedia
+    time.sleep(0.5) # be polite to Wikimedia
 
 
 def commons_info(file_title, width=None):
