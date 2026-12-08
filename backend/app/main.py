@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from app import ai_image
+from . import ai_image
 from app import ai_sound
 from app import db
 from app.config import (
