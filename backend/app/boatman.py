@@ -7,7 +7,13 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
 from . import db
-from .boatman_auth import hash_password, verify_password, create_token, read_token
+from .boatman_auth import (
+    hash_password,
+    verify_password,
+    create_token,
+    hash_token,
+    token_expiry,
+)
 
 router = APIRouter(prefix="/api/boatman", tags=["Boatman Connect"])
 
@@ -18,7 +24,10 @@ class LoginInput(BaseModel):
 
 
 class CreateUserInput(BaseModel):
-    username: str = Field(min_length=3, max_length=50, pattern=r"^[a-zA-Z0-9_.-]+$")
+    username: str = Field(
+        min_length=3, max_length=50,
+        pattern=r"^[a-zA-Z0-9_.-]+$"
+    )
     display_name: str = Field(min_length=2, max_length=100)
     password: str = Field(min_length=12, max_length=200)
     role: str
@@ -39,19 +48,35 @@ def cookie_secure() -> bool:
 
 def current_user(request: Request):
     token = request.cookies.get("boatman_session")
-    user_id = read_token(token) if token else None
 
-    if not user_id:
+    if not token:
         raise HTTPException(401, "Please log in.")
 
     with db.connect() as con:
-        user = con.execute(
-            """SELECT id, username, display_name, role, is_active
-               FROM boatman_users WHERE id = ?""",
-            (user_id,)
+        session = con.execute(
+            """
+            SELECT s.user_id
+            FROM boatman_sessions s
+            JOIN boatman_users u ON u.id = s.user_id
+            WHERE s.token_hash = ?
+              AND s.expires_at > ?
+              AND u.is_active = 1
+            """,
+            (hash_token(token), time.time())
         ).fetchone()
 
-    if not user or not user["is_active"]:
+        if not session:
+            raise HTTPException(401, "Session expired. Please log in.")
+
+        user = con.execute(
+            """
+            SELECT id, username, display_name, role, is_active
+            FROM boatman_users WHERE id = ?
+            """,
+            (session["user_id"],)
+        ).fetchone()
+
+    if not user:
         raise HTTPException(401, "Account unavailable.")
 
     return dict(user)
@@ -83,10 +108,17 @@ def init_admin():
             )
 
         con.execute(
-            """INSERT INTO boatman_users
-               (username, display_name, password_hash, role, created_at)
-               VALUES (?, ?, ?, 'admin', ?)""",
-            (username, "Sanctuary Administrator", hash_password(password), time.time())
+            """
+            INSERT INTO boatman_users
+            (username, display_name, password_hash, role, created_at)
+            VALUES (?, ?, ?, 'admin', ?)
+            """,
+            (
+                username,
+                "Sanctuary Administrator",
+                hash_password(password),
+                time.time()
+            )
         )
 
 
@@ -98,20 +130,41 @@ def login(data: LoginInput, response: Response):
             (data.username.strip(),)
         ).fetchone()
 
-    if not user or not user["is_active"] or not verify_password(
-        data.password, user["password_hash"]
-    ):
-        raise HTTPException(401, "Invalid username or password.")
+        if (
+            not user
+            or not user["is_active"]
+            or not verify_password(data.password, user["password_hash"])
+        ):
+            raise HTTPException(401, "Invalid username or password.")
+
+        # Remove expired sessions belonging to this user.
+        con.execute(
+            "DELETE FROM boatman_sessions WHERE user_id = ? OR expires_at <= ?",
+            (user["id"], time.time())
+        )
+
+        token = create_token()
+        expiry = token_expiry()
+
+        con.execute(
+            """
+            INSERT INTO boatman_sessions
+            (user_id, token_hash, expires_at, created_at)
+            VALUES (?, ?, ?, ?)
+            """,
+            (user["id"], hash_token(token), expiry, time.time())
+        )
 
     response.set_cookie(
         key="boatman_session",
-        value=create_token(user["id"]),
+        value=token,
         httponly=True,
         secure=cookie_secure(),
         samesite="strict",
         max_age=8 * 60 * 60,
         path="/api/boatman"
     )
+
     return {
         "message": "Login successful",
         "user": {
@@ -124,7 +177,16 @@ def login(data: LoginInput, response: Response):
 
 
 @router.post("/logout")
-def logout(response: Response):
+def logout(request: Request, response: Response):
+    token = request.cookies.get("boatman_session")
+
+    if token:
+        with db.connect() as con:
+            con.execute(
+                "DELETE FROM boatman_sessions WHERE token_hash = ?",
+                (hash_token(token),)
+            )
+
     response.delete_cookie(
         "boatman_session",
         path="/api/boatman",
@@ -153,9 +215,11 @@ def create_user(data: CreateUserInput, admin=Depends(require_admin)):
     try:
         with db.connect() as con:
             cur = con.execute(
-                """INSERT INTO boatman_users
-                   (username, display_name, password_hash, role, created_at)
-                   VALUES (?, ?, ?, ?, ?)""",
+                """
+                INSERT INTO boatman_users
+                (username, display_name, password_hash, role, created_at)
+                VALUES (?, ?, ?, ?, ?)
+                """,
                 (
                     data.username.strip(),
                     data.display_name.strip(),
@@ -165,6 +229,7 @@ def create_user(data: CreateUserInput, admin=Depends(require_admin)):
                 )
             )
             new_id = cur.lastrowid
+
     except Exception as exc:
         if "UNIQUE constraint failed" in str(exc):
             raise HTTPException(409, "Username already exists.")
@@ -177,9 +242,12 @@ def create_user(data: CreateUserInput, admin=Depends(require_admin)):
 def list_users(admin=Depends(require_admin)):
     with db.connect() as con:
         rows = con.execute(
-            """SELECT id, username, display_name, role, is_active
-               FROM boatman_users ORDER BY display_name"""
+            """
+            SELECT id, username, display_name, role, is_active
+            FROM boatman_users ORDER BY display_name
+            """
         ).fetchall()
+
     return [dict(row) for row in rows]
 
 
@@ -187,18 +255,23 @@ def list_users(admin=Depends(require_admin)):
 def get_messages(user=Depends(current_user)):
     with db.connect() as con:
         rows = con.execute(
-            """SELECT m.id, m.sender_id, m.recipient_id, m.message,
-                      m.created_at, m.read_at, u.display_name AS sender_name
-               FROM boatman_messages m
-               JOIN boatman_users u ON u.id = m.sender_id
-               WHERE m.sender_id = ? OR m.recipient_id = ?
-               ORDER BY m.created_at DESC LIMIT 100""",
+            """
+            SELECT m.id, m.sender_id, m.recipient_id, m.message,
+                   m.created_at, m.read_at,
+                   u.display_name AS sender_name
+            FROM boatman_messages m
+            JOIN boatman_users u ON u.id = m.sender_id
+            WHERE m.sender_id = ? OR m.recipient_id = ?
+            ORDER BY m.created_at DESC LIMIT 100
+            """,
             (user["id"], user["id"])
         ).fetchall()
 
         con.execute(
-            """UPDATE boatman_messages SET read_at = ?
-               WHERE recipient_id = ? AND read_at IS NULL""",
+            """
+            UPDATE boatman_messages SET read_at = ?
+            WHERE recipient_id = ? AND read_at IS NULL
+            """,
             (time.time(), user["id"])
         )
 
@@ -207,20 +280,32 @@ def get_messages(user=Depends(current_user)):
 
 @router.post("/messages")
 def send_message(data: MessageInput, user=Depends(current_user)):
+    message = data.message.strip()
+
+    if not message:
+        raise HTTPException(400, "Message cannot be empty.")
+
     with db.connect() as con:
         recipient = con.execute(
-            "SELECT id, is_active FROM boatman_users WHERE id = ?",
+            """
+            SELECT id, is_active FROM boatman_users WHERE id = ?
+            """,
             (data.recipient_id,)
         ).fetchone()
 
         if not recipient or not recipient["is_active"]:
             raise HTTPException(404, "Recipient not found.")
 
+        if data.recipient_id == user["id"]:
+            raise HTTPException(400, "You cannot message yourself.")
+
         cur = con.execute(
-            """INSERT INTO boatman_messages
-               (sender_id, recipient_id, message, created_at)
-               VALUES (?, ?, ?, ?)""",
-            (user["id"], data.recipient_id, data.message.strip(), time.time())
+            """
+            INSERT INTO boatman_messages
+            (sender_id, recipient_id, message, created_at)
+            VALUES (?, ?, ?, ?)
+            """,
+            (user["id"], data.recipient_id, message, time.time())
         )
 
     return {"id": cur.lastrowid, "message": "Message sent."}
@@ -228,32 +313,41 @@ def send_message(data: MessageInput, user=Depends(current_user)):
 
 @router.post("/alerts")
 def send_alert(data: AlertInput, user=Depends(current_user)):
-    if user["role"] not in ("boatman", "staff", "admin"):
-        raise HTTPException(403, "Not authorised.")
+    message = data.message.strip()
+
+    if not message:
+        raise HTTPException(400, "Alert cannot be empty.")
 
     with db.connect() as con:
         cur = con.execute(
-            """INSERT INTO boatman_alerts
-               (sender_id, message, severity, created_at)
-               VALUES (?, ?, 'urgent', ?)""",
-            (user["id"], data.message.strip(), time.time())
+            """
+            INSERT INTO boatman_alerts
+            (sender_id, message, severity, created_at)
+            VALUES (?, ?, 'urgent', ?)
+            """,
+            (user["id"], message, time.time())
         )
 
-    return {"id": cur.lastrowid, "message": "Alert recorded."}
+    return {
+        "id": cur.lastrowid,
+        "message": "Alert recorded. Delivery to other users is not confirmed."
+    }
 
 
 @router.get("/alerts")
 def get_alerts(user=Depends(current_user)):
     with db.connect() as con:
         rows = con.execute(
-            """SELECT a.id, a.sender_id, a.message, a.severity,
-                      a.created_at, u.display_name AS sender_name,
-                      ack.acknowledged_at
-               FROM boatman_alerts a
-               JOIN boatman_users u ON u.id = a.sender_id
-               LEFT JOIN boatman_alert_acknowledgements ack
-                 ON ack.alert_id = a.id AND ack.user_id = ?
-               ORDER BY a.created_at DESC LIMIT 100""",
+            """
+            SELECT a.id, a.sender_id, a.message, a.severity,
+                   a.created_at, u.display_name AS sender_name,
+                   ack.acknowledged_at
+            FROM boatman_alerts a
+            JOIN boatman_users u ON u.id = a.sender_id
+            LEFT JOIN boatman_alert_acknowledgements ack
+              ON ack.alert_id = a.id AND ack.user_id = ?
+            ORDER BY a.created_at DESC LIMIT 100
+            """,
             (user["id"],)
         ).fetchall()
 
@@ -264,18 +358,20 @@ def get_alerts(user=Depends(current_user)):
 def acknowledge_alert(alert_id: int, user=Depends(current_user)):
     with db.connect() as con:
         alert = con.execute(
-            "SELECT id FROM boatman_alerts WHERE id = ?", (alert_id,)
+            "SELECT id FROM boatman_alerts WHERE id = ?",
+            (alert_id,)
         ).fetchone()
 
         if not alert:
             raise HTTPException(404, "Alert not found.")
 
         con.execute(
-            """INSERT OR IGNORE INTO boatman_alert_acknowledgements
-               (alert_id, user_id, acknowledged_at)
-               VALUES (?, ?, ?)""",
+            """
+            INSERT OR IGNORE INTO boatman_alert_acknowledgements
+            (alert_id, user_id, acknowledged_at)
+            VALUES (?, ?, ?)
+            """,
             (alert_id, user["id"], time.time())
         )
 
     return {"message": "Alert acknowledged."}
-
