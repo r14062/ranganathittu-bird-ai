@@ -63,3 +63,21 @@ def hash_token(token: str) -> str:
 
 def token_expiry() -> float:
     return time.time() + TOKEN_LIFETIME
+
+
+def create_csrf_token(session_token: str) -> str:
+    """Create a CSRF token tied to the current login session."""
+    return hmac.new(
+        session_token.encode("utf-8"),
+        b"boatman-csrf-v1",
+        hashlib.sha256
+    ).hexdigest()
+
+
+def verify_csrf_token(session_token: str, supplied_token: str) -> bool:
+    if not supplied_token:
+        return False
+
+    expected = create_csrf_token(session_token)
+    return hmac.compare_digest(expected, supplied_token)
+
