@@ -1,5 +1,6 @@
 
 """Private Boatman Connect API."""
+from urllib.parse import urlsplit
 import os
 import time
 
@@ -97,11 +98,26 @@ def require_csrf(request: Request):
 
 
 def require_same_origin(request: Request):
-    """Reject cross-origin login and logout requests."""
+   
+def require_same_origin(request: Request):
+    """Validate the browser Origin against the externally visible host."""
     origin = request.headers.get("origin")
-    expected_origin = str(request.base_url).rstrip("/")
+    forwarded_host = request.headers.get("x-forwarded-host")
+    host = (forwarded_host or request.headers.get("host", "")).split(",")[0].strip()
 
-    if not origin or origin.rstrip("/") != expected_origin:
+    forwarded_proto = request.headers.get("x-forwarded-proto")
+    scheme = (
+        forwarded_proto.split(",")[0].strip()
+        if forwarded_proto
+        else request.url.scheme
+    )
+
+    if not origin or not host:
+        raise HTTPException(403, "Invalid request origin.")
+
+    parsed = urlsplit(origin)
+
+    if parsed.scheme != scheme or parsed.netloc.lower() != host.lower():
         raise HTTPException(403, "Invalid request origin.")
 
     return True
