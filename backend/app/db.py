@@ -81,15 +81,24 @@ CREATE TABLE IF NOT EXISTS boatman_alert_acknowledgements (
 TEXT_FIELDS = ["characteristics", "habitat", "food", "migration", "distribution", "facts", "vocal_description"]
 
 
+
 @contextmanager
 def connect():
-    con = sqlite3.connect(DB_PATH)
+    con = sqlite3.connect(DB_PATH, timeout=30)
     con.row_factory = sqlite3.Row
+
+    # Enforce database relationships.
+    con.execute("PRAGMA foreign_keys = ON")
+
     try:
         yield con
         con.commit()
+    except Exception:
+        con.rollback()
+        raise
     finally:
         con.close()
+
 
 
 def init_db() -> int:
