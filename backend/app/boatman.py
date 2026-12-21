@@ -207,7 +207,11 @@ def login(
 
 
 @router.post("/logout")
-def logout(request: Request, response: Response):
+def logout(
+    request: Request,
+    response: Response,
+    csrf=Depends(require_csrf)
+):
     token = request.cookies.get("boatman_session")
 
     if token:
@@ -246,7 +250,11 @@ def get_csrf_token(
 
 
 @router.post("/users")
-def create_user(data: CreateUserInput, admin=Depends(require_admin)):
+def create_user(
+    data: CreateUserInput,
+    admin=Depends(require_admin),
+    csrf=Depends(require_csrf)
+):
     if data.role not in ("boatman", "staff"):
         raise HTTPException(400, "Role must be boatman or staff.")
 
@@ -289,8 +297,12 @@ def list_users(admin=Depends(require_admin)):
     return [dict(row) for row in rows]
 
 
-@router.get("/messages")
-def get_messages(user=Depends(current_user)):
+@router.post("/messages")
+def send_message(
+    data: MessageInput,
+    user=Depends(current_user),
+    csrf=Depends(require_csrf)
+):
     with db.connect() as con:
         rows = con.execute(
             """
@@ -350,7 +362,11 @@ def send_message(data: MessageInput, user=Depends(current_user)):
 
 
 @router.post("/alerts")
-def send_alert(data: AlertInput, user=Depends(current_user)):
+def send_alert(
+    data: AlertInput,
+    user=Depends(current_user),
+    csrf=Depends(require_csrf)
+):
     message = data.message.strip()
 
     if not message:
@@ -393,7 +409,11 @@ def get_alerts(user=Depends(current_user)):
 
 
 @router.post("/alerts/{alert_id}/acknowledge")
-def acknowledge_alert(alert_id: int, user=Depends(current_user)):
+def acknowledge_alert(
+    alert_id: int,
+    user=Depends(current_user),
+    csrf=Depends(require_csrf)
+):
     with db.connect() as con:
         alert = con.execute(
             "SELECT id FROM boatman_alerts WHERE id = ?",
