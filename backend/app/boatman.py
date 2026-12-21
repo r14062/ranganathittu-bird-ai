@@ -13,8 +13,9 @@ from .boatman_auth import (
     create_token,
     hash_token,
     token_expiry,
+    create_csrf_token,
+    verify_csrf_token,
 )
-
 router = APIRouter(prefix="/api/boatman", tags=["Boatman Connect"])
 
 
@@ -80,6 +81,31 @@ def current_user(request: Request):
         raise HTTPException(401, "Account unavailable.")
 
     return dict(user)
+
+
+def require_csrf(request: Request):
+    """Validate CSRF token for authenticated state-changing requests."""
+    session_token = request.cookies.get("boatman_session")
+    supplied_token = request.headers.get("X-CSRF-Token", "")
+
+    if not session_token or not verify_csrf_token(
+        session_token, supplied_token
+    ):
+        raise HTTPException(403, "CSRF validation failed.")
+
+    return True
+
+
+def require_same_origin(request: Request):
+    """Reject cross-origin login and logout requests."""
+    origin = request.headers.get("origin")
+    expected_origin = str(request.base_url).rstrip("/")
+
+    if not origin or origin.rstrip("/") != expected_origin:
+        raise HTTPException(403, "Invalid request origin.")
+
+    return True
+
 
 
 def require_admin(user=Depends(current_user)):
@@ -205,6 +231,11 @@ def me(user=Depends(current_user)):
         "display_name": user["display_name"],
         "role": user["role"]
     }
+
+@router.get("/csrf")
+def get_csrf_token(user=Depends(current_user), request: Request = None):
+    token = request.cookies.get("boatman_session")
+    return {"csrf_token": create_csrf_token(token)}
 
 
 @router.post("/users")
