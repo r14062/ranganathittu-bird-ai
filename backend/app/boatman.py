@@ -98,8 +98,6 @@ def require_csrf(request: Request):
 
 
 def require_same_origin(request: Request):
-   
-def require_same_origin(request: Request):
     """Validate the browser Origin against the externally visible host."""
     origin = request.headers.get("origin")
     forwarded_host = request.headers.get("x-forwarded-host")
