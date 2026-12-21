@@ -395,6 +395,163 @@
   pages.about = () => view.innerHTML = `<section class="wrap narrow prose"><h1>${t("nav_about")}</h1>${PAGES.about[lang]}</section>`;
   pages.visit = () => view.innerHTML = `<section class="wrap narrow prose"><h1>${t("nav_visit")}</h1>${PAGES.visit[lang]}</section>`;
 
+
+  // ---------- Boatman Connect ----------
+  pages.boatman = async () => {
+    view.innerHTML = `
+      <section class="wrap narrow">
+        <h1>🚤 Boatman Connect</h1>
+        <p class="muted">Private communication for authorised boatmen and sanctuary staff.</p>
+        <div id="boatmanPanel" class="card-pad">
+          <p class="loading">Checking login...</p>
+        </div>
+      </section>`;
+
+    const panel = $("#boatmanPanel");
+
+    const showLogin = () => {
+      panel.innerHTML = `
+        <h2>Secure Login</h2>
+        <form id="boatmanLogin" class="form">
+          <label>Username
+            <input name="username" required minlength="3" maxlength="50" autocomplete="username">
+          </label>
+          <label>Password
+            <input name="password" type="password" required minlength="12" maxlength="200" autocomplete="current-password">
+          </label>
+          <button class="btn big full">Login</button>
+          <div id="boatmanOut"></div>
+        </form>`;
+
+      $("#boatmanLogin").onsubmit = async e => {
+        e.preventDefault();
+        const button = $("button", e.target);
+        button.disabled = true;
+
+        const form = new FormData(e.target);
+        try {
+          await api("/api/boatman/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username: form.get("username"),
+              password: form.get("password")
+            })
+          });
+          await showDashboard();
+        } catch (err) {
+          $("#boatmanOut").innerHTML =
+            `<p class="alert error">${esc(err.message)}</p>`;
+          button.disabled = false;
+        }
+      };
+    };
+
+    const showDashboard = async () => {
+      let user;
+      try {
+        user = await api("/api/boatman/me");
+      } catch {
+        showLogin();
+        return;
+      }
+
+      panel.innerHTML = `
+        <h2>Welcome, ${esc(user.display_name)}</h2>
+        <p class="alert info">Role: <b>${esc(user.role)}</b></p>
+        <p>You are signed in to Boatman Connect.</p>
+        ${user.role === "admin" ? `
+          <hr>
+          <h3>Create an account</h3>
+          <form id="boatmanCreate" class="form">
+            <label>Full name
+              <input name="display_name" required minlength="2" maxlength="100">
+            </label>
+            <label>Username
+              <input name="username" required minlength="3" maxlength="50"
+                pattern="[a-zA-Z0-9_.-]+" autocomplete="off">
+            </label>
+            <label>Temporary password
+              <input name="password" type="password" required minlength="12" maxlength="200"
+                autocomplete="new-password">
+            </label>
+            <label>Account role
+              <select name="role">
+                <option value="boatman">Boatman</option>
+                <option value="staff">Sanctuary staff</option>
+              </select>
+            </label>
+            <button class="btn">Create account</button>
+            <div id="createOut"></div>
+          </form>
+          <div id="boatmanUsers"></div>
+        ` : `
+          <p class="muted">Your private communication dashboard will be added after the security checks.</p>
+        `}
+        <button class="btn ghost" id="boatmanLogout">Logout</button>`;
+
+      if (user.role === "admin") {
+        $("#boatmanCreate").onsubmit = async e => {
+          e.preventDefault();
+          const button = $("button", e.target);
+          button.disabled = true;
+          const f = new FormData(e.target);
+
+          try {
+            await api("/api/boatman/users", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                display_name: f.get("display_name"),
+                username: f.get("username"),
+                password: f.get("password"),
+                role: f.get("role")
+              })
+            });
+            e.target.reset();
+            $("#createOut").innerHTML =
+              `<p class="alert info">Account created successfully.</p>`;
+            await loadUsers();
+          } catch (err) {
+            $("#createOut").innerHTML =
+              `<p class="alert error">${esc(err.message)}</p>`;
+          }
+          button.disabled = false;
+        };
+
+        const loadUsers = async () => {
+          try {
+            const users = await api("/api/boatman/users");
+            $("#boatmanUsers").innerHTML = `
+              <h3>Registered accounts</h3>
+              <ul>
+                ${users.map(u => `<li>${esc(u.display_name)} — ${esc(u.role)}
+                  (${u.is_active ? "Active" : "Disabled"})</li>`).join("")}
+              </ul>`;
+          } catch (err) {
+            $("#boatmanUsers").textContent = err.message;
+          }
+        };
+        await loadUsers();
+      }
+
+      $("#boatmanLogout").onclick = async () => {
+        try {
+          await api("/api/boatman/logout", { method: "POST" });
+        } finally {
+          showLogin();
+        }
+      };
+    };
+
+    try {
+      await api("/api/boatman/me");
+      await showDashboard();
+    } catch {
+      showLogin();
+    }
+  };
+
   pages.contact = () => {
     view.innerHTML = `<section class="wrap narrow"><h1>${t("contact_title")}</h1>
       <form id="cf" class="card-pad form"><label>${t("name")}<input name="name" maxlength="100"></label>
