@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from . import ai_image
 from . import ai_sound
 from . import db
+from . import boatman
 from .config import (
     FRONTEND_DIR,
     LIKELY,
@@ -23,6 +24,7 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(messag
 log = logging.getLogger("app")
 
 app = FastAPI(title="Ranganathittu Bird Sanctuary - AI Bird Identification", version="1.0")
+app.include_router(boatman.router)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 
@@ -30,6 +32,9 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 def startup():
     n = db.init_db()
     log.info("Loaded %d birds into the database", n)
+
+    boatman.init_admin()
+    log.info("Boatman Connect administrator initialised")
 
 
 def lan_ips() -> list[str]:
