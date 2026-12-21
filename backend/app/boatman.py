@@ -149,7 +149,11 @@ def init_admin():
 
 
 @router.post("/login")
-def login(data: LoginInput, response: Response):
+def login(
+    data: LoginInput,
+    response: Response,
+    origin_check=Depends(require_same_origin)
+):
     with db.connect() as con:
         user = con.execute(
             "SELECT * FROM boatman_users WHERE username = ?",
@@ -233,7 +237,10 @@ def me(user=Depends(current_user)):
     }
 
 @router.get("/csrf")
-def get_csrf_token(user=Depends(current_user), request: Request = None):
+def get_csrf_token(
+    request: Request,
+    user=Depends(current_user)
+):
     token = request.cookies.get("boatman_session")
     return {"csrf_token": create_csrf_token(token)}
 
