@@ -18,19 +18,61 @@
   const nm = b => (b.names && (b.names[lang] || b.names.en)) || b.english_name || b.common_name;
   const img = b => (b && b.image_url) || "img/placeholder.svg";
   const pct = c => Math.round(c * 100) + "%";
+  
+let boatmanCsrfToken = null;
+ 
+async function api(path, opts = {}) {
+  let r;
 
-  async function api(path, opts) {
-    let r;
-    try { r = await fetch(path, opts); } catch { throw new Error(t("server_down")); }
+  const isBoatman = path.startsWith("/api/boatman/");
+  const isLogin = path === "/api/boatman/login";
+  const isLogout = path === "/api/boatman/logout";
+  const isPost = (opts.method || "GET").toUpperCase() === "POST";
+
+  try {
+    // A new login requires a fresh CSRF token.
+    if (isLogin) {
+      boatmanCsrfToken = null;
+    }
+
+    // Get a CSRF token before authenticated POST requests.
+    if (isBoatman && isPost && !isLogin && !boatmanCsrfToken) {
+      const csrfData = await api("/api/boatman/csrf");
+      boatmanCsrfToken = csrfData.csrf_token;
+    }
+
+    const headers = { ...(opts.headers || {}) };
+
+    if (isBoatman && isPost && !isLogin) {
+      headers["X-CSRF-Token"] = boatmanCsrfToken;
+    }
+
+    r = await fetch(path, {
+      ...opts,
+      headers,
+      credentials: "same-origin"
+    });
+
     const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(data.error || `${t("error")} (${r.status})`);
-    return data;
-  }
 
-  function toast(msg) {
-    const el = $("#toast"); el.textContent = msg; el.classList.add("show");
-    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    if (!r.ok) {
+      throw new Error(data.error || `${t("error")} (${r.status})`);
+    }
+
+    if (isLogout) {
+      boatmanCsrfToken = null;
+    }
+
+    return data;
+
+  } catch (e) {
+    if (e instanceof TypeError) {
+      throw new Error(t("server_down"));
+    }
+    throw e;
   }
+}
+
 
   // ---------- favourites & history ----------
   const favs = () => store.get("favs", []);
