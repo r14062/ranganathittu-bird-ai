@@ -180,3 +180,15 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
   padding: .6rem 1rem; border-radius: 999px; opacity: 0; transition: .25s; pointer-events: none; z-index: 50; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Boatman Connect navigation */
+#boatmanNav {
+  color: #176b45;
+  font-weight: 700;
+}
+
+#boatmanNav:hover {
+  background: #e8f5ed;
+  border-radius: 8px;
+}
+
