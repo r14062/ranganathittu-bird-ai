@@ -46,6 +46,15 @@ CREATE TABLE IF NOT EXISTS boatman_users (
     is_active INTEGER NOT NULL DEFAULT 1,
     created_at REAL NOT NULL
 );
+CREATE TABLE IF NOT EXISTS boatman_sessions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    token_hash TEXT NOT NULL UNIQUE,
+    expires_at REAL NOT NULL,
+    created_at REAL NOT NULL,
+    FOREIGN KEY(user_id) REFERENCES boatman_users(id)
+        ON DELETE CASCADE
+);
 
 CREATE TABLE IF NOT EXISTS boatman_messages (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
