@@ -3,7 +3,6 @@
 import base64
 import hashlib
 import hmac
-import json
 import os
 import secrets
 import time
@@ -31,63 +30,36 @@ def hash_password(password: str) -> str:
 def verify_password(password: str, stored: str) -> bool:
     try:
         algorithm, iterations, salt, expected = stored.split("$")
+
         if algorithm != "pbkdf2_sha256":
+            return False
+
+        rounds = int(iterations)
+        if not 100_000 <= rounds <= 2_000_000:
             return False
 
         salt_bytes = base64.urlsafe_b64decode(salt)
         expected_bytes = base64.urlsafe_b64decode(expected)
+
         actual = hashlib.pbkdf2_hmac(
             "sha256", password.encode("utf-8"),
-            salt_bytes, int(iterations)
+            salt_bytes, rounds
         )
         return hmac.compare_digest(actual, expected_bytes)
-    except (ValueError, TypeError):
+
+    except (ValueError, TypeError, OverflowError):
         return False
 
 
-def _secret() -> bytes:
-    value = os.getenv("BOATMAN_SECRET")
-    if not value or len(value) < 32:
-        raise RuntimeError(
-            "Set BOATMAN_SECRET to a random secret of at least 32 characters."
-        )
-    return value.encode("utf-8")
+def create_token() -> str:
+    """Generate an unpredictable session token."""
+    return secrets.token_urlsafe(48)
 
 
-def create_token(user_id: int) -> str:
-    payload = {
-        "uid": user_id,
-        "exp": int(time.time()) + TOKEN_LIFETIME
-    }
-    body = base64.urlsafe_b64encode(
-        json.dumps(payload, separators=(",", ":")).encode()
-    ).decode().rstrip("=")
-
-    signature = hmac.new(
-        _secret(), body.encode(), hashlib.sha256
-    ).digest()
-
-    sig = base64.urlsafe_b64encode(signature).decode().rstrip("=")
-    return f"{body}.{sig}"
+def hash_token(token: str) -> str:
+    """Store only a SHA-256 hash of the session token."""
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
-def read_token(token: str) -> int | None:
-    try:
-        body, supplied_sig = token.split(".")
-        expected_sig = base64.urlsafe_b64encode(
-            hmac.new(_secret(), body.encode(), hashlib.sha256).digest()
-        ).decode().rstrip("=")
-
-        if not hmac.compare_digest(supplied_sig, expected_sig):
-            return None
-
-        payload = json.loads(
-            base64.urlsafe_b64decode(body + "=" * (-len(body) % 4))
-        )
-        if int(payload["exp"]) < int(time.time()):
-            return None
-
-        return int(payload["uid"])
-    except (ValueError, TypeError, KeyError, RuntimeError):
-        return None
-
+def token_expiry() -> float:
+    return time.time() + TOKEN_LIFETIME
