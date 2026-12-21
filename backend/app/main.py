@@ -4,7 +4,6 @@ import logging
 import socket
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -25,8 +24,6 @@ log = logging.getLogger("app")
 
 app = FastAPI(title="Ranganathittu Bird Sanctuary - AI Bird Identification", version="1.0")
 app.include_router(boatman.router)
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
-
 
 @app.on_event("startup")
 def startup():
