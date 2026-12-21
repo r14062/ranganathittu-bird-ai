@@ -37,6 +37,45 @@ CREATE TABLE IF NOT EXISTS messages (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT, email TEXT, message TEXT NOT NULL, created_at REAL
 );
+CREATE TABLE IF NOT EXISTS boatman_users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL UNIQUE,
+    display_name TEXT NOT NULL,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL CHECK(role IN ('admin', 'boatman', 'staff')),
+    is_active INTEGER NOT NULL DEFAULT 1,
+    created_at REAL NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS boatman_messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    sender_id INTEGER NOT NULL,
+    recipient_id INTEGER NOT NULL,
+    message TEXT NOT NULL,
+    created_at REAL NOT NULL,
+    read_at REAL,
+    FOREIGN KEY(sender_id) REFERENCES boatman_users(id),
+    FOREIGN KEY(recipient_id) REFERENCES boatman_users(id)
+);
+
+CREATE TABLE IF NOT EXISTS boatman_alerts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    sender_id INTEGER NOT NULL,
+    message TEXT NOT NULL,
+    severity TEXT NOT NULL DEFAULT 'urgent',
+    created_at REAL NOT NULL,
+    FOREIGN KEY(sender_id) REFERENCES boatman_users(id)
+);
+
+CREATE TABLE IF NOT EXISTS boatman_alert_acknowledgements (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    alert_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    acknowledged_at REAL NOT NULL,
+    UNIQUE(alert_id, user_id),
+    FOREIGN KEY(alert_id) REFERENCES boatman_alerts(id),
+    FOREIGN KEY(user_id) REFERENCES boatman_users(id)
+);
 """
 
 TEXT_FIELDS = ["characteristics", "habitat", "food", "migration", "distribution", "facts", "vocal_description"]
