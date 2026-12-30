@@ -3,7 +3,7 @@
 
 import os
 import time
-from urllib.parse import urlsplit
+from urllib.parse import urlparse
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
@@ -22,7 +22,9 @@ from .boatman_auth import (
 router = APIRouter(prefix="/api/boatman", tags=["Boatman Connect"])
 
 
-# -------------------- Request models --------------------
+# --------------------------------------------------
+# REQUEST MODELS
+# --------------------------------------------------
 
 class LoginInput(BaseModel):
     username: str = Field(min_length=3, max_length=50)
@@ -40,6 +42,10 @@ class CreateUserInput(BaseModel):
     role: str
 
 
+class ResetPasswordInput(BaseModel):
+    password: str = Field(min_length=12, max_length=200)
+
+
 class MessageInput(BaseModel):
     recipient_id: int
     message: str = Field(min_length=1, max_length=2000)
@@ -49,44 +55,67 @@ class AlertInput(BaseModel):
     message: str = Field(min_length=3, max_length=1000)
 
 
-# -------------------- Cookie settings --------------------
+# --------------------------------------------------
+# COOKIE SETTINGS
+# --------------------------------------------------
 
 def cookie_secure() -> bool:
     return os.getenv("BOATMAN_COOKIE_SECURE", "true").lower() == "true"
 
 
-# -------------------- Security checks --------------------
+# --------------------------------------------------
+# SAME-ORIGIN SECURITY
+# --------------------------------------------------
 
 def require_same_origin(request: Request):
-    """Check that a login request came from this website."""
+    """Reject requests from a different browser origin."""
 
     origin = request.headers.get("origin")
+    host = request.headers.get("host")
+    forwarded_host = request.headers.get("x-forwarded-host")
 
     if not origin:
-        raise HTTPException(403, "Invalid request origin.")
+        raise HTTPException(403, "Missing request origin.")
 
-    parsed = urlsplit(origin)
+    origin_host = urlparse(origin).netloc.lower()
+    allowed_hosts = set()
 
-    if parsed.scheme not in ("http", "https") or not parsed.netloc:
-        raise HTTPException(403, "Invalid request origin.")
+    if host:
+        allowed_hosts.add(host.lower())
 
-    # Proxies may expose the public host through either header.
-    possible_hosts = []
+    if forwarded_host:
+        allowed_hosts.add(
+            forwarded_host.split(",")[0].strip().lower()
+        )
 
-    for header_name in ("host", "x-forwarded-host"):
-        value = request.headers.get(header_name, "")
-        if value:
-            possible_hosts.extend(
-                part.strip().lower()
-                for part in value.split(",")
-                if part.strip()
-            )
-
-    if parsed.netloc.lower() not in possible_hosts:
+    if origin_host not in allowed_hosts:
         raise HTTPException(403, "Invalid request origin.")
 
     return True
 
+
+# --------------------------------------------------
+# CSRF SECURITY
+# --------------------------------------------------
+
+def require_csrf(request: Request):
+    """Validate CSRF token for state-changing requests."""
+
+    session_token = request.cookies.get("boatman_session")
+    supplied_token = request.headers.get("X-CSRF-Token", "")
+
+    if not session_token or not verify_csrf_token(
+        session_token,
+        supplied_token
+    ):
+        raise HTTPException(403, "CSRF validation failed.")
+
+    return True
+
+
+# --------------------------------------------------
+# AUTHENTICATION
+# --------------------------------------------------
 
 def current_user(request: Request):
     token = request.cookies.get("boatman_session")
@@ -110,7 +139,7 @@ def current_user(request: Request):
         if not session:
             raise HTTPException(
                 401,
-                "Session expired. Please log in again."
+                "Session expired. Please log in."
             )
 
         user = con.execute(
@@ -128,29 +157,19 @@ def current_user(request: Request):
     return dict(user)
 
 
-def require_csrf(request: Request):
-    """Validate CSRF token for authenticated state-changing requests."""
-
-    session_token = request.cookies.get("boatman_session")
-    supplied_token = request.headers.get("X-CSRF-Token", "")
-
-    if not session_token or not verify_csrf_token(
-        session_token,
-        supplied_token
-    ):
-        raise HTTPException(403, "CSRF validation failed.")
-
-    return True
-
-
 def require_admin(user=Depends(current_user)):
     if user["role"] != "admin":
-        raise HTTPException(403, "Administrator access required.")
+        raise HTTPException(
+            403,
+            "Administrator access required."
+        )
 
     return user
 
 
-# -------------------- First administrator --------------------
+# --------------------------------------------------
+# INITIAL ADMINISTRATOR
+# --------------------------------------------------
 
 def init_admin():
     """Create the first administrator from private environment variables."""
@@ -163,14 +182,13 @@ def init_admin():
             "SELECT COUNT(*) FROM boatman_users WHERE role = 'admin'"
         ).fetchone()[0]
 
-        # Do not create another administrator if one already exists.
         if count:
             return
 
         if not username or len(password) < 12:
             raise RuntimeError(
-                "Set BOATMAN_ADMIN_USERNAME and a strong "
-                "BOATMAN_ADMIN_PASSWORD before starting the application."
+                "Set BOATMAN_ADMIN_USERNAME and "
+                "BOATMAN_ADMIN_PASSWORD before starting Boatman Connect."
             )
 
         con.execute(
@@ -188,7 +206,9 @@ def init_admin():
         )
 
 
-# -------------------- Login --------------------
+# --------------------------------------------------
+# LOGIN
+# --------------------------------------------------
 
 @router.post("/login")
 def login(
@@ -196,16 +216,10 @@ def login(
     response: Response,
     origin_check=Depends(require_same_origin)
 ):
-    username = data.username.strip()
-
     with db.connect() as con:
         user = con.execute(
-            """
-            SELECT *
-            FROM boatman_users
-            WHERE username = ?
-            """,
-            (username,)
+            "SELECT * FROM boatman_users WHERE username = ?",
+            (data.username.strip(),)
         ).fetchone()
 
         if (
@@ -221,16 +235,12 @@ def login(
                 "Invalid username or password."
             )
 
-        # Remove expired sessions.
         con.execute(
-            "DELETE FROM boatman_sessions WHERE expires_at <= ?",
-            (time.time(),)
-        )
-
-        # Invalidate older sessions for this account.
-        con.execute(
-            "DELETE FROM boatman_sessions WHERE user_id = ?",
-            (user["id"],)
+            """
+            DELETE FROM boatman_sessions
+            WHERE user_id = ? OR expires_at <= ?
+            """,
+            (user["id"], time.time())
         )
 
         token = create_token()
@@ -271,7 +281,9 @@ def login(
     }
 
 
-# -------------------- Logout --------------------
+# --------------------------------------------------
+# LOGOUT
+# --------------------------------------------------
 
 @router.post("/logout")
 def logout(
@@ -292,7 +304,7 @@ def logout(
             )
 
     response.delete_cookie(
-        key="boatman_session",
+        "boatman_session",
         path="/api/boatman",
         httponly=True,
         secure=cookie_secure(),
@@ -302,7 +314,9 @@ def logout(
     return {"message": "Logged out"}
 
 
-# -------------------- Current user and CSRF token --------------------
+# --------------------------------------------------
+# CURRENT USER
+# --------------------------------------------------
 
 @router.get("/me")
 def me(user=Depends(current_user)):
@@ -313,6 +327,10 @@ def me(user=Depends(current_user)):
         "role": user["role"]
     }
 
+
+# --------------------------------------------------
+# CSRF TOKEN
+# --------------------------------------------------
 
 @router.get("/csrf")
 def get_csrf_token(
@@ -326,7 +344,9 @@ def get_csrf_token(
     }
 
 
-# -------------------- Account management --------------------
+# --------------------------------------------------
+# ADMIN: CREATE USER
+# --------------------------------------------------
 
 @router.post("/users")
 def create_user(
@@ -340,9 +360,6 @@ def create_user(
             "Role must be boatman or staff."
         )
 
-    username = data.username.strip()
-    display_name = data.display_name.strip()
-
     try:
         with db.connect() as con:
             cur = con.execute(
@@ -352,8 +369,8 @@ def create_user(
                 VALUES (?, ?, ?, ?, ?)
                 """,
                 (
-                    username,
-                    display_name,
+                    data.username.strip(),
+                    data.display_name.strip(),
                     hash_password(data.password),
                     data.role,
                     time.time()
@@ -376,6 +393,10 @@ def create_user(
     }
 
 
+# --------------------------------------------------
+# ADMIN: LIST USERS
+# --------------------------------------------------
+
 @router.get("/users")
 def list_users(admin=Depends(require_admin)):
     with db.connect() as con:
@@ -390,22 +411,66 @@ def list_users(admin=Depends(require_admin)):
     return [dict(row) for row in rows]
 
 
-# -------------------- Private messages --------------------
+# --------------------------------------------------
+# ADMIN: RESET USER PASSWORD
+# --------------------------------------------------
+
+@router.post("/users/{user_id}/reset-password")
+def reset_user_password(
+    user_id: int,
+    data: ResetPasswordInput,
+    admin=Depends(require_admin),
+    csrf=Depends(require_csrf)
+):
+    with db.connect() as con:
+        target = con.execute(
+            """
+            SELECT id, role
+            FROM boatman_users
+            WHERE id = ?
+            """,
+            (user_id,)
+        ).fetchone()
+
+        if not target:
+            raise HTTPException(404, "Account not found.")
+
+        if target["role"] not in ("boatman", "staff"):
+            raise HTTPException(
+                403,
+                "Only boatman and staff passwords can be reset here."
+            )
+
+        con.execute(
+            """
+            UPDATE boatman_users
+            SET password_hash = ?
+            WHERE id = ?
+            """,
+            (hash_password(data.password), user_id)
+        )
+
+        # Invalidate existing sessions for the target account.
+        con.execute(
+            "DELETE FROM boatman_sessions WHERE user_id = ?",
+            (user_id,)
+        )
+
+    return {
+        "message": (
+            "Password reset successfully. "
+            "The user must log in again."
+        )
+    }
+
+
+# --------------------------------------------------
+# MESSAGES: RETRIEVE MESSAGES
+# --------------------------------------------------
 
 @router.get("/messages")
 def get_messages(user=Depends(current_user)):
     with db.connect() as con:
-        # Mark messages addressed to this user as read.
-        con.execute(
-            """
-            UPDATE boatman_messages
-            SET read_at = ?
-            WHERE recipient_id = ?
-              AND read_at IS NULL
-            """,
-            (time.time(), user["id"])
-        )
-
         rows = con.execute(
             """
             SELECT
@@ -415,23 +480,31 @@ def get_messages(user=Depends(current_user)):
                 m.message,
                 m.created_at,
                 m.read_at,
-                sender.display_name AS sender_name,
-                recipient.display_name AS recipient_name
+                u.display_name AS sender_name
             FROM boatman_messages m
-            JOIN boatman_users sender
-              ON sender.id = m.sender_id
-            JOIN boatman_users recipient
-              ON recipient.id = m.recipient_id
-            WHERE m.sender_id = ?
-               OR m.recipient_id = ?
+            JOIN boatman_users u ON u.id = m.sender_id
+            WHERE m.sender_id = ? OR m.recipient_id = ?
             ORDER BY m.created_at DESC
             LIMIT 100
             """,
             (user["id"], user["id"])
         ).fetchall()
 
+        con.execute(
+            """
+            UPDATE boatman_messages
+            SET read_at = ?
+            WHERE recipient_id = ? AND read_at IS NULL
+            """,
+            (time.time(), user["id"])
+        )
+
     return [dict(row) for row in rows]
 
+
+# --------------------------------------------------
+# MESSAGES: SEND MESSAGE
+# --------------------------------------------------
 
 @router.post("/messages")
 def send_message(
@@ -442,12 +515,9 @@ def send_message(
     message = data.message.strip()
 
     if not message:
-        raise HTTPException(400, "Message cannot be empty.")
-
-    if data.recipient_id == user["id"]:
         raise HTTPException(
             400,
-            "You cannot message yourself."
+            "Message cannot be empty."
         )
 
     with db.connect() as con:
@@ -464,6 +534,12 @@ def send_message(
             raise HTTPException(
                 404,
                 "Recipient not found."
+            )
+
+        if data.recipient_id == user["id"]:
+            raise HTTPException(
+                400,
+                "You cannot message yourself."
             )
 
         cur = con.execute(
@@ -486,7 +562,9 @@ def send_message(
     }
 
 
-# -------------------- Sanctuary alerts --------------------
+# --------------------------------------------------
+# ALERTS: SEND ALERT
+# --------------------------------------------------
 
 @router.post("/alerts")
 def send_alert(
@@ -497,7 +575,10 @@ def send_alert(
     message = data.message.strip()
 
     if not message:
-        raise HTTPException(400, "Alert cannot be empty.")
+        raise HTTPException(
+            400,
+            "Alert cannot be empty."
+        )
 
     with db.connect() as con:
         cur = con.execute(
@@ -506,11 +587,7 @@ def send_alert(
             (sender_id, message, severity, created_at)
             VALUES (?, ?, 'urgent', ?)
             """,
-            (
-                user["id"],
-                message,
-                time.time()
-            )
+            (user["id"], message, time.time())
         )
 
     return {
@@ -521,6 +598,10 @@ def send_alert(
         )
     }
 
+
+# --------------------------------------------------
+# ALERTS: VIEW ALERTS
+# --------------------------------------------------
 
 @router.get("/alerts")
 def get_alerts(user=Depends(current_user)):
@@ -536,11 +617,10 @@ def get_alerts(user=Depends(current_user)):
                 u.display_name AS sender_name,
                 ack.acknowledged_at
             FROM boatman_alerts a
-            JOIN boatman_users u
-              ON u.id = a.sender_id
+            JOIN boatman_users u ON u.id = a.sender_id
             LEFT JOIN boatman_alert_acknowledgements ack
-              ON ack.alert_id = a.id
-             AND ack.user_id = ?
+                ON ack.alert_id = a.id
+                AND ack.user_id = ?
             ORDER BY a.created_at DESC
             LIMIT 100
             """,
@@ -549,6 +629,10 @@ def get_alerts(user=Depends(current_user)):
 
     return [dict(row) for row in rows]
 
+
+# --------------------------------------------------
+# ALERTS: ACKNOWLEDGE ALERT
+# --------------------------------------------------
 
 @router.post("/alerts/{alert_id}/acknowledge")
 def acknowledge_alert(
@@ -578,12 +662,9 @@ def acknowledge_alert(
             (alert_id, user_id, acknowledged_at)
             VALUES (?, ?, ?)
             """,
-            (
-                alert_id,
-                user["id"],
-                time.time()
-            )
+            (alert_id, user["id"], time.time())
         )
 
-    return {"message": "Alert acknowledged."}
-
+    return {
+        "message": "Alert acknowledged."
+    }
